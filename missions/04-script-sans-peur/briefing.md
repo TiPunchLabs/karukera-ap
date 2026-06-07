@@ -8,7 +8,7 @@
 
 **Contexte :** Ce matin, Marco a lancé le script de rapport sur un mauvais fichier. Le
 script a planté à mi-chemin : le rapport a été partiellement écrit dans le dossier
-`reports/` — un fichier tronqué, sans en-tête, sans le bon nombre de communes. Personne
+`reports/` — un fichier tronqué en plein milieu, la fin manquait, Basse-Terre n'y figurait pas. Personne
 n'a osé le relancer de peur d'écraser des données ou de produire un résultat encore plus
 corrompu. Résultat : la mairie de Sainte-Anne a attendu.
 
@@ -47,7 +47,7 @@ Il est 8h30. Marco est debout devant l'écran, bras croisés.
 
 — J'ai voulu tester le script sur une copie de sauvegarde. Mauvais chemin. Le script a
 planté en plein milieu. Et là j'ai un fichier `water-2026-06-05.txt` dans `reports/` qui
-fait 12 lignes, sans en-tête, sans Basse-Terre, sans rien. Et personne n'ose le relancer
+fait 12 lignes — tronqué net, la fin manquait, Basse-Terre n'y figurait pas. Et personne n'ose le relancer
 parce qu'on ne sait pas ce que ça va faire.
 
 Il se tourne vers toi.

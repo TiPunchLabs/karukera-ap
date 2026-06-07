@@ -34,8 +34,10 @@ d'appliquer le même traitement à `scripts/quake_report.py` (le script de la mi
    - fichier absent → message clair sur stderr + sortie avec code 1 ;
    - JSON malformé (`json.JSONDecodeError`) → message indiquant que le fichier n'est pas
      un JSON valide + sortie avec code 1 ;
-   - magnitude `None` dans les données (certains séismes USGS ont `"mag": null`) →
-     le script doit ignorer ces séismes silencieusement (pas de plantage).
+   - magnitude `None` dans les données : ton script doit survivre à un séisme sans
+     magnitude (`"mag": null` — ça arrive dans le vrai flux USGS) ; prouve-le avec un
+     petit JSON de test dans `tmp_path`, pas avec le fichier fourni (qui n'en contient
+     pas) — le script doit ignorer ces séismes silencieusement, sans plantage.
 
 3. Écris **au minimum 2 tests pytest** dans `tests/test_quake_report.py` :
    - un test qui vérifie qu'un fichier absent provoque une `SystemExit` avec code 1 ;
@@ -92,6 +94,11 @@ uv run pytest -v
 
 2. **Copie la ligne d'échec exacte** du rapport pytest (la ligne `FAILED` et la ligne
    `AssertionError`). C'est ta preuve de diagnostic — pas une reformulation.
+
+   > 💡 **Indice dans l'indice :** tu remarqueras que le message d'assertion dit encore
+   > « Sainte-Anne should appear » alors que l'assertion vérifie désormais « Le Moule ».
+   > Ce décalage message/assertion est lui-même un CLUE : il t'indique *où* regarder
+   > pour distinguer ce que le test *prétend* vérifier de ce qu'il *vérifie vraiment*.
 
 3. Analyse : est-ce que le bug est dans le **test** ou dans le **code** ?
    - Si le test vérifie quelque chose qui a changé dans le code → corriger le code.
