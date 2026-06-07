@@ -4,9 +4,10 @@ Garde-fou du parcours : chaque domaine du référentiel « dev Python expérimen
 couvert par **au moins une** mission. À mettre à jour à chaque mission générée ou révisée.
 
 > **Règle de garde-fou.** Toute compétence non couverte déclenche soit l'enrichissement d'une
-> mission existante, soit l'ajout d'un défi dédié — pas forcément une nouvelle mission. Quand
-> les missions des Arcs 2-5 sont rédigées, leurs pointeurs précis (étapes d'atelier, défis)
-> doivent être ajoutés dans la section « Détail par mission ».
+> mission existante, soit l'ajout d'un défi dédié — pas forcément une nouvelle mission.
+> Quand une mission des Arcs 2-5 est finalisée, son auteur ajoute ici une section
+> `### Mission NN — titre` avec le même tableau Compétence/Pointeurs que l'Arc 1, pointeurs
+> réels inclus (ex. `atelier ét. 2, défi 1`).
 
 ------
 
@@ -28,17 +29,18 @@ couvert par **au moins une** mission. À mettre à jour à chaque mission géné
 | Git et collaboration (branches, PR, revue) | 00, 05, 18, 20, 24 |
 | Debug et performance (pdb, profiling, générateurs) | 21, 22 |
 
-**Couverture missions 00-24** : toutes les missions apparaissent au moins une fois dans ce tableau.
+Toutes les missions du parcours figurent au moins une fois dans ce tableau.
 
 ------
 
 ## 🔎 Détail par mission — Arc 1 (missions 00-05)
 
 Les compétences sont listées mission par mission. Les pointeurs vers les étapes d'atelier et
-les défis seront complétés lors de la revue de cohérence finale de l'Arc 1 — ils figurent ici
-sous la forme `*(pointeurs : à compléter en revue finale)*`.
+les défis seront complétés lors de la revue de cohérence finale de l'Arc 1 (Task 14 du plan de
+construction — voir `docs/superpowers/plans/2026-06-07-karukera-ap-socle-arc1.md`) — ils
+figurent ici sous la forme `*(pointeurs : à compléter en revue finale)*`.
 
-Pour les Arcs 2-5, la même section sera ajoutée au fur et à mesure de la rédaction des missions.
+> Pour les Arcs 2-5, voir la règle de garde-fou ci-dessus.
 
 ### Mission 00 — Onboarding (ton poste, ton repo)
 
