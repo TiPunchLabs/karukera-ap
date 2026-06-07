@@ -38,8 +38,9 @@ Depuis cet endroit, reconstitue :
 6. Un tag `mission-00-done`.
 
 **Critère de réussite :** Les commandes de `validation.md` (adaptées à
-`/tmp/onboarding-blanc/`) passent toutes au vert — à l'exception du critère sur les
-assets Claude (le dossier `karukera-ap` n'est pas disponible depuis `/tmp`).
+`/tmp/onboarding-blanc/`) passent toutes au vert — à l'exception des critères suivants
+qui ne s'appliquent pas ici :
+- **Critère 8** (assets Claude) : le dossier `karukera-ap` n'est pas accessible depuis `/tmp`.
 
 **Preuve exigée :** Montre la sortie de ces deux commandes avant de cocher le défi comme
 réussi :
@@ -91,13 +92,13 @@ sans toucher à l'historique existant.
 
 ```bash
 git status
-# Attendu : rien dans l'index, .env listé comme "untracked" ou absent
+# Attendu : rien dans l'index, .env listé comme "untracked"
 
 git log --oneline
-# Attendu : au moins deux commits visibles — le commit de sabotage est toujours là,
-# mais un nouveau commit de correction est venu après
+# Attendu : au moins trois commits visibles — bootstrap + sabotage + correction
 ```
 
 **Critère de réussite :** `git check-ignore -q .env && echo "ignoré"` affiche `ignoré`.
-`git ls-files --cached .env` ne retourne rien. L'historique compte au moins trois commits
+`git ls-files --cached .env` ne retourne rien. `.env` est présent sur le disque (non
+supprimé) mais non suivi par git. L'historique compte au moins trois commits
 (bootstrap + sabotage + correction).

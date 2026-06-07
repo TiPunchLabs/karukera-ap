@@ -61,13 +61,13 @@ test -f src/karukera_alertes/__init__.py && echo OK
 
 ---
 
-**6. Le fichier `.env` est déclaré dans `.gitignore`**
+**6. Le fichier `.env` est ignoré par git**
 
 ```bash
-grep -qE '^\.env$' .gitignore && echo OK
+git check-ignore -q .env && echo OK
 ```
 
-*Vérifie que la ligne exacte `.env` est présente dans `.gitignore` pour protéger les secrets.*
+*Vérifie que le fichier `.env` est effectivement ignoré par git (quelle que soit la règle qui l'exclut).*
 
 ---
 

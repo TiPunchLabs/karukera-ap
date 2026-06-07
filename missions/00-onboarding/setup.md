@@ -23,5 +23,5 @@ validé la mission. Ne lis pas la suite avant de revenir aux défis.
 ```bash
 cd karukera-alertes
 echo "USGS_API_KEY=fake-key-123" > .env
-git add .env && git commit -m "chore: add config"
+git add -f .env && git commit -m "chore: add config"
 ```

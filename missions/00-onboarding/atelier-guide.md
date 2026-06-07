@@ -52,11 +52,11 @@ uv --version
 **Sortie attendue :**
 
 ```
-uv 0.7.x (...)
+uv X.Y.Z (...)
 ```
 
-> ✅ **Checkpoint :** La commande `uv --version` affiche un numéro de version commençant
-> par `0.7` ou supérieur. Si tu vois `command not found`, recharge ton shell et recommence.
+> ✅ **Checkpoint :** La commande `uv --version` affiche un numéro de version. Toute version
+> ≥ 0.7 convient. Si tu vois `command not found`, recharge ton shell et recommence.
 
 > 💡 **Concept — gestionnaire d'outils Python :** `uv` est écrit en Rust et remplace
 > plusieurs outils classiques (`pip`, `virtualenv`, `pyenv`). Il gère à la fois les
@@ -113,7 +113,7 @@ cd ..
 # Crée le dossier et initialise le projet
 mkdir karukera-alertes
 cd karukera-alertes
-uv init --package .
+uv init --package --python 3.12 .
 ```
 
 **Sortie attendue :**
@@ -121,6 +121,9 @@ uv init --package .
 ```
 Initialized project `karukera-alertes`
 ```
+
+> 💡 **Note :** `uv` ≥ 0.5 exécute automatiquement `git init` lors de l'initialisation
+> du projet — un dossier `.git/` et un `.gitignore` de base sont donc déjà créés.
 
 Regarde ce que `uv` a généré :
 
@@ -132,6 +135,8 @@ ls -la
 
 ```
 .
+├── .git/
+├── .gitignore
 ├── .python-version
 ├── README.md
 ├── pyproject.toml
@@ -146,7 +151,7 @@ Examine le fichier `pyproject.toml` généré :
 cat pyproject.toml
 ```
 
-**Sortie attendue (approximative) :**
+**Sortie attendue (approximative — les champs exacts peuvent varier selon la version de uv) :**
 
 ```toml
 [project]
@@ -154,11 +159,16 @@ name = "karukera-alertes"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
+authors = [{ name = "...", email = "..." }]
 requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+karukera-alertes = "karukera_alertes:main"
 
 [build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
+requires = ["uv_build>=0.7,<0.8"]
+build-backend = "uv_build"
 ```
 
 > ✅ **Checkpoint :** Le dossier `src/karukera_alertes/__init__.py` existe. Le fichier
@@ -172,32 +182,13 @@ build-backend = "hatchling.build"
 
 ------
 
-## Étape 4 — Initialiser Git
+## Étape 4 — Vérifier et configurer Git
 
-**Intention :** Mettre le dépôt sous contrôle de version pour que chaque modification
-soit tracée, réversible et partageable avec l'équipe.
+**Intention :** `uv init` a déjà exécuté `git init` pour toi — le dossier `.git/` et
+un `.gitignore` minimal sont en place. Cette étape vérifie que tu es bien sur la branche
+`main` et configure ton identité Git si ce n'est pas encore fait.
 
-**Commandes :**
-
-```bash
-git init -b main
-```
-
-**Sortie attendue :**
-
-```
-Initialized empty Git repository in /chemin/vers/karukera-alertes/.git/
-```
-
-Configure ton identité Git si ce n'est pas encore fait (Git refusera le premier commit
-sans ces informations) :
-
-```bash
-git config user.name "Ton Prénom Nom"
-git config user.email "ton.email@exemple.com"
-```
-
-Vérifie l'état initial du dépôt :
+Vérifie l'état du dépôt :
 
 ```bash
 git status
@@ -212,6 +203,7 @@ No commits yet
 
 Untracked files:
   (use "git add <file>..." to include in what will be committed)
+	.gitignore
 	.python-version
 	README.md
 	pyproject.toml
@@ -220,22 +212,35 @@ Untracked files:
 nothing added to commit but untracked files present
 ```
 
-> ✅ **Checkpoint :** `git status` indique `On branch main` et liste les fichiers
-> générés par `uv` comme *untracked*.
+> 💡 **Note :** Si tu vois `Reinitialized existing Git repository` après un éventuel
+> `git init -b main`, c'est normal : la commande est sans danger sur un dépôt existant.
+> L'important est d'être sur `main`.
 
-> 💡 **Concept — dépôt Git :** `git init -b main` crée un dossier `.git/` caché qui
-> contient tout l'historique du projet. Le flag `-b main` nomme la branche initiale
-> `main` (convention actuelle). Aucun fichier n'est encore versionné : c'est `git add`
-> puis `git commit` qui créent le premier instantané.
+Configure ton identité Git si ce n'est pas encore fait (Git refusera le premier commit
+sans ces informations) :
+
+```bash
+git config user.name "Ton Prénom Nom"
+git config user.email "ton.email@exemple.com"
+```
+
+> ✅ **Checkpoint :** `git status` indique `On branch main` et liste les fichiers
+> générés par `uv` comme *untracked*, dont `.gitignore`.
+
+> 💡 **Concept — dépôt Git :** `git init` crée un dossier `.git/` caché qui
+> contient tout l'historique du projet. La branche initiale `main` est la convention
+> actuelle. Aucun fichier n'est encore versionné : c'est `git add` puis `git commit`
+> qui créent le premier instantané.
 
 ------
 
-## Étape 5 — Écrire le `.gitignore`
+## Étape 5 — Remplacer le `.gitignore` généré par uv
 
-**Intention :** Déclarer explicitement ce qui ne doit jamais entrer dans l'historique Git :
-l'environnement virtuel, les caches Python, et surtout les fichiers de secrets.
+**Intention :** `uv` a généré un `.gitignore` minimal. On le remplace par une version
+explicite et complète qui couvre l'environnement virtuel, les caches Python, et surtout
+les fichiers de secrets.
 
-Crée le fichier `.gitignore` à la racine de `karukera-alertes` :
+Remplace le fichier `.gitignore` à la racine de `karukera-alertes` :
 
 ```bash
 cat > .gitignore << 'EOF'
@@ -448,33 +453,21 @@ git commit -m "chore: bootstrap karukera-alertes"
 
 ------
 
-## Étape 9 — Poser le tag de fin de mission
+## Étape 9 — Comprendre les tags Git et valider la mission
 
-**Intention :** Marquer l'état actuel du dépôt avec un tag Git : c'est le point de
-restauration que les prochaines missions utiliseront comme état de départ.
-
-```bash
-git tag mission-00-done
-```
-
-Vérifie :
-
-```bash
-git tag
-```
-
-**Sortie attendue :**
-
-```
-mission-00-done
-```
-
-> ✅ **Checkpoint final :** `git tag` affiche `mission-00-done`. L'atelier est terminé.
-> Passe à `validation.md` pour vérifier l'ensemble des critères avant de passer à la
-> mission suivante.
+**Intention :** Découvrir le concept de tag Git — un pointeur nommé vers un commit précis
+— et comprendre pourquoi chaque fin de mission en pose un. Le tag lui-même est posé dans
+`validation.md`, après avoir vérifié que tous les critères sont au vert.
 
 > 💡 **Concept — tag Git :** Un tag est un pointeur nommé vers un commit précis. À la
 > différence d'une branche, il ne bouge pas. Dans ce parcours, chaque `mission-NN-done`
 > est un snapshot de l'état du produit à la fin de la mission : il permet de revenir à
-> n'importe quel point (`git checkout mission-NN-done`), et les missions suivantes en
-> partent toujours depuis le tag de la mission précédente.
+> n'importe quel point (`git checkout mission-NN-done`), et les missions suivantes partent
+> toujours depuis le tag de la mission précédente.
+
+L'atelier est terminé. Avant de poser le tag, passe à `validation.md` pour vérifier que
+tous les critères sont satisfaits. C'est là que le tag `mission-00-done` sera posé,
+une fois tous les critères confirmés au vert.
+
+> ✅ **Checkpoint final :** Tous les critères de `validation.md` affichent `OK`.
+> Le tag `mission-00-done` est posé via la commande indiquée dans `validation.md`.
