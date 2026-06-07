@@ -40,7 +40,7 @@ que vous acquerrez les compétences Python correspondantes.
 
 Le principe fondateur : **par mission métier, jamais par technologie.**
 
-Vous rejoignez **Karukera AP** en tant que dev junior. L'équipe vous encadre comme dans
+Vous rejoignez l'équipe de **Karukera AP** (la startup derrière *Karukera Alerte & Prévention*) en tant que dev junior. L'équipe vous encadre comme dans
 un vrai premier poste. Votre autonomie dans le scénario grandit avec votre compétence
 réelle — jusqu'à faire vous-même la revue de code du stagiaire en Arc 4.
 
@@ -74,7 +74,7 @@ les fichiers statiques de chaque mission.
 | **Élodie** | CEO cofondatrice, ex-sécurité civile | Non-technique. Porte la vision et l'urgence métier. Ses demandes ouvrent les arcs. |
 | **Marco** | CTO cofondateur | Mentor principal en Arc 1-2. Explique le *pourquoi* des choix techniques. |
 | **Jessica** | Tech lead / senior dev | Exigeante et bienveillante. Fait les revues de code, refuse de merger sans tests. Monte en présence à partir de l'Arc 3. |
-| **Rudy** | Product Manager | Briffe chaque mission en ticket métier. Traduit le besoin, jamais la solution technique. |
+| **Rudy** | Product Manager | Rédige le brief de chaque mission en ticket métier. Traduit le besoin, jamais la solution technique. |
 
 > Pour les fiches complètes (voix, manies, règles de jeu de rôle), voir
 > [`univers/personnages.md`](univers/personnages.md).
@@ -85,11 +85,11 @@ les fichiers statiques de chaque mission.
 
 | Arc | Phase | Missions | Fil narratif |
 |---|---|---|---|
-| **Arc 1 — Bienvenue à bord** | Fondamentaux Python | 00 → 05 | Marco encadre de près. Tout se fait en scripts internes utiles à l'équipe. |
-| **Arc 2 — Le prototype investisseurs** | POO, API externes, persistance | 06 → 10 | Élodie a un rendez-vous investisseurs. Il faut une démo qui marche. |
-| **Arc 3 — Ouvrir le produit** | Async, API, interfaces | 11 → 15 | La démo a convaincu. Premiers utilisateurs réels : une mairie, l'astreinte interne. |
-| **Arc 4 — Grandir sans casser** | Qualité, tests, travail d'équipe | 16 → 20 | L'équipe s'agrandit. Jessica impose les standards. Vous gagnez en autonomie. |
-| **Arc 5 — Survivre en production** | Perf, debug, expertise | 21 → 24 | Saison cyclonique. Le produit est utilisé pour de vrai. Plus aucun filet. |
+| **Arc 1 — Bienvenue à bord** | Fondamentaux Python | 00 → 05 (6 missions) | Marco encadre de près. Tout se fait en scripts internes utiles à l'équipe. |
+| **Arc 2 — Le prototype investisseurs** | POO, API externes, persistance | 06 → 10 (5 missions) | Élodie a un rendez-vous investisseurs. Il faut une démo qui marche. |
+| **Arc 3 — Ouvrir le produit** | Async, API, interfaces | 11 → 15 (5 missions) | La démo a convaincu. Premiers utilisateurs réels : une mairie, l'astreinte interne. |
+| **Arc 4 — Grandir sans casser** | Qualité, tests, travail d'équipe | 16 → 20 (5 missions) | L'équipe s'agrandit. Jessica impose les standards. Vous gagnez en autonomie. |
+| **Arc 5 — Survivre en production** | Perf, debug, expertise | 21 → 24 (4 missions) | Saison cyclonique. Le produit est utilisé pour de vrai. Plus aucun filet. |
 
 ### Détail des missions par arc
 
@@ -194,7 +194,9 @@ du parcours via les commandes `/brief`, `/coup-de-main`, `/revue`, `/valide` et 
 **3. Mode sans IA**
 
 Les 6 fichiers statiques de chaque mission suffisent pour progresser sans IA. Commencez
-par `briefing.md`, suivez `atelier-guide.md`, vérifiez avec `validation.md`.
+par `briefing.md`, appliquez l'état de départ décrit dans `setup.md`, suivez
+`atelier-guide.md`, vérifiez avec `validation.md`. Une fois tous les critères au vert,
+posez le tag `mission-NN-done` dans le dépôt produit.
 
 > 💡 **Note** : les deux modes coexistent — vous pouvez alterner selon vos préférences ou
 > la disponibilité de votre connexion.
@@ -208,7 +210,7 @@ Chaque dossier `missions/NN-slug-metier/` contient exactement 6 fichiers :
 | Fichier | Rôle |
 |---|---|
 | `briefing.md` | Ticket de Rudy : problème métier, livrable en une phrase non technique. Fil d'Ariane (arc, mission précédente / suivante). |
-| `atelier-guide.md` | Pas-à-pas : modèle mental (diagramme), intention avant code, points de vérification ✅. Maigrit d'arc en arc. |
+| `atelier-guide.md` | Pas-à-pas : modèle mental (diagramme), intention avant code, points de vérification ✅. Maigrit d'arc en arc (volontaire : montée en autonomie). |
 | `revision.md` | Les « tiroirs » ouverts par la mission : tables de syntaxe, pièges classiques Python, glossaire. |
 | `defis.md` | Défis à livre fermé, chronométrés : refaire de zéro, déboguer un sabotage (patch fourni), audit de Jessica avec preuves. |
 | `setup.md` | État de départ requis du repo produit (tag de la mission précédente, données fournies, sabotage à appliquer pour les défis). |
