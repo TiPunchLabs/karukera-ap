@@ -6,12 +6,12 @@
 
 ------
 
-## 📖 Genèse
+## 1. 📖 Genèse
 
 ### 1.1 Le déclencheur
 
 Août 2022. Un ouragan de catégorie 3 traverse l'arc antillais et balaie la Guadeloupe
-sur deux jours. Le bilan humain est limité — les évacuations ont eu lieu. Mais
+sur deux jours (événement fictif — ouragan « Maële » ; l'univers est une fiction réaliste). Le bilan humain est limité — les évacuations ont eu lieu. Mais
 l'information, elle, a été un désastre.
 
 En quarante-huit heures, les administrés ont reçu :
@@ -19,7 +19,7 @@ En quarante-huit heures, les administrés ont reçu :
   de plusieurs heures entre les deux) ;
 - des bulletins de **Météo France** sur le portail Outre-mer, mis à jour toutes les trois
   heures mais sans alertes push ;
-- des coupures d'électricité annoncées par **EDF Archipel Guadeloupe** sur leur
+- des coupures d'électricité annoncées par **EDF en Guadeloupe (EDF SEI — Systèmes Énergétiques Insulaires)** sur leur
   application mobile, indisponible faute de réseau ;
 - des fermetures de routes publiées sur le compte Facebook de **Routes de Guadeloupe**,
   noyées sous des questions de particuliers ;
@@ -55,7 +55,7 @@ Karukera AP est créée en janvier 2023 à Pointe-à-Pitre.
 
 ------
 
-## 🎯 Mission et ambition
+## 2. 🎯 Mission et ambition
 
 ### 2.1 La mission
 
@@ -79,7 +79,7 @@ pas une option lointaine — c'est ce qui transforme un service local en entrepr
 
 ------
 
-## 🏗️ Le produit — Karukera Alerte & Prévention
+## 3. 🏗️ Le produit — Karukera Alerte & Prévention
 
 ### 3.1 Principe
 
@@ -92,10 +92,10 @@ informationnel fragmenté.
 
 | Type d'alerte | Source officielle | Notes techniques |
 |---|---|---|
-| **Cyclones** | Vigilance Météo France (flux RSS / API) | Bulletins toutes les 3h en saison cyclonique, toutes les 6h hors saison |
-| **Séismes** | USGS GeoJSON feed + Observatoire Volcanologique et Sismologique de Guadeloupe (OVSG) | USGS couvre l'arc antillais ; l'OVSG affine les données locales |
+| **Cyclones** | Vigilance Météo France (flux RSS / API) | Hors phénomène suivi : bulletins de veille du CMRS Antilles-Guyane (basé en Martinique) sans cycle fixe ; en phénomène cyclonique suivi : bulletins toutes les 3h |
+| **Séismes** | USGS GeoJSON feed + Observatoire Volcanologique et Sismologique de Guadeloupe (OVSG — IPGP) | USGS couvre l'arc antillais ; l'OVSG affine les données locales |
 | **Coupures d'eau** | SMGEAG + collectivités territoriales | API et flux variables selon les mairies ; nécessite des adaptateurs par source |
-| **Coupures d'électricité** | EDF Archipel Guadeloupe | Flux propriétaire ; scraping en fallback |
+| **Coupures d'électricité** | EDF Guadeloupe (SEI) | Flux propriétaire ; scraping en fallback |
 | **Routes fermées et trafic** | Routes de Guadeloupe | Voir note ci-dessous |
 | **Alertes préfectorales** | Préfecture de Guadeloupe (flux RSS officiel) | Couvre l'ensemble des alertes réglementaires (préfet, DGS, ORSEC) |
 
@@ -106,17 +106,22 @@ informationnel fragmenté.
 > officielle stable et introduiraient une dépendance à des fournisseurs commerciaux
 > (Google Maps, Waze) incompatible avec le positionnement de source fiable de Karukera AP.
 
+> ⚠️ **Note — OVSG** : l'OVSG (IPGP) publie ses bulletins en PDF et via son portail web,
+> sans flux structuré public de type GeoJSON. Dans le produit, l'USGS est la source
+> structurée primaire pour les séismes ; l'OVSG est une source de contexte et de
+> validation humaine, non une source ingérée automatiquement.
+
 ### 3.3 Ce que le produit n'est pas
 
 - Un réseau social ou un canal de signalement citoyen.
 - Un concurrent des sources officielles — il les amplifie.
 - Un service de météo général — il se limite aux alertes.
 - Un agrégateur temps-réel en push (pas encore : Arc 5 introduit les alertes
-  automatiques, mais le produit de base est pull).
+  automatiques, mais le produit de base est pull — voir § 5. Chronologie du scénario).
 
 ------
 
-## 🔐 Caractéristiques non négociables
+## 4. 🔐 Caractéristiques non négociables
 
 Ces principes ne sont pas des valeurs décoratives. Ils contraignent les décisions
 techniques et narratives à chaque mission.
@@ -150,7 +155,7 @@ avec des contraintes réelles qui justifient les choix produit :
   pas de l'over-engineering, c'est de la fiabilité métier.
 - **Le réseau électrique fragile** de l'archipel — îles, câbles sous-marins, production
   locale insuffisante — rend les coupures d'électricité plus fréquentes qu'en métropole
-  et justifie qu'EDF Archipel Guadeloupe soit une source de premier rang.
+  et justifie qu'EDF Guadeloupe (SEI) soit une source de premier rang.
 
 Dans les missions, les personnages ne font jamais de remarque touristique sur leur
 environnement. Ils parlent de SLA, de temps de réponse, de contrats avec les mairies.
@@ -158,7 +163,7 @@ L'île est leur marché, pas leur carte postale.
 
 ------
 
-## 📊 Chronologie du scénario
+## 5. 📊 Chronologie du scénario
 
 Ce tableau positionne chaque arc dans la vie réelle de la startup. Il permet aux auteurs
 de missions d'ancrer chaque situation dans une réalité d'entreprise cohérente.
@@ -178,7 +183,7 @@ de missions d'ancrer chaque situation dans une réalité d'entreprise cohérente
 
 ------
 
-## 📝 Règles d'écriture de l'univers
+## 6. 📝 Règles d'écriture de l'univers
 
 Ces règles s'appliquent à tout contenu de l'univers Karukera AP : missions, dialogues,
 fiches personnages, documentation interne fictive.
@@ -201,13 +206,13 @@ fiches personnages, documentation interne fictive.
 | Vocabulaire startup crédible | sprint, ticket, PR, dette technique, SLA, onboarding, roadmap |
 | Décisions motivées | Si on choisit SQLite plutôt que PostgreSQL, Marco l'explique (prototype, pas de prod) |
 | Pressions d'entreprise réelles | Délai investisseurs, budget limité, client qui remonte un bug en prod |
-| Ancrage institutionnel précis | Nommer les vraies institutions (SMGEAG, OVSG, EDF Archipel Guadeloupe, préfecture) |
+| Ancrage institutionnel précis | Nommer les vraies institutions (SMGEAG, OVSG, EDF Guadeloupe (SEI), préfecture) |
 | Cohérence temporelle | Respecter le tableau des arcs — ne pas introduire un client prod en Arc 1 |
 
 ### 6.3 Le test du crédible
 
 Avant d'écrire un dialogue ou une situation, posez la question : **« Est-ce qu'une
-vraie startup civic-tech de cinq personnes ferait ça ? »** Si la réponse est non,
+vraie startup civic-tech de quatre à six personnes selon l'arc ferait ça ? »** Si la réponse est non,
 la situation est à réécrire.
 
 ------
