@@ -16,15 +16,15 @@ couvert par **au moins une** mission. À mettre à jour à chaque mission géné
 |---|---|
 | Syntaxe et types de base | 01, 02, 03 |
 | Structures de données (listes, dicts, sets, tuples) | 01, 02, 03, 21 |
-| Fonctions et modules | 02, 04, 05, 10, 13 |
-| POO (classes, héritage, ABC, dataclasses) | 06, 08, 19 |
+| Fonctions et modules | 02, 04, 05, 13, 14 |
+| POO (classes, héritage, ABC, dataclasses) | 06, 08, 10, 19 |
 | Erreurs et robustesse (exceptions, logging) | 04, 07, 15, 22, 23 |
-| I/O et formats (fichiers, CSV, JSON, HTTP) | 01, 02, 03, 07, 09, 11, 14 |
+| I/O et formats (fichiers, CSV, JSON, HTTP) | 01, 02, 03, 07, 09, 11 |
 | Typage statique (hints, mypy) | 06, 19 |
 | Async (async/await, asyncio) | 12, 23 |
 | Tests (pytest, fixtures, mocks, TDD) | 04, 16, 24 |
-| Qualité et outillage (uv, ruff, pre-commit, CI) | 00, 05, 13, 18 |
-| Packaging et distribution | 05, 17 |
+| Qualité et outillage (uv, ruff, pre-commit, CI) | 00, 05, 18 |
+| Packaging et distribution | 05, 13, 17 |
 | Git et collaboration (branches, PR, revue) | 00, 05, 18, 20, 24 |
 | Debug et performance (pdb, profiling, générateurs) | 21, 22 |
 
