@@ -1,0 +1,35 @@
+commune,quartier,start,end,reason,status
+Sainte-Anne,Dubedou,2026-06-02 08:00,2026-06-02 14:00,réparation fuite,done
+Sainte-Anne,Dubedou,2026-06-03 09:00,2026-06-03 16:00,maintenance réservoir,done
+Sainte-Anne,Bel-Air,2026-06-05 07:00,2026-06-05 13:00,casse canalisation,ongoing
+Sainte-Anne,Bel-Air,2026-06-05 14:00,2026-06-05 19:00,tour d'eau,planned
+Sainte-Anne,Beauregard,05/06/2026 11h00,05/06/2026 17h00,maintenance réservoir,planned
+Sainte-Anne,Beauregard,04/06/2026 06h00,04/06/2026 12h00,réparation fuite,done
+Pointe-à-Pitre,Lauricisque,2026-06-05 06:00,2026-06-05 12:00,casse canalisation,ongoing
+Pointe-à-Pitre,Lauricisque,05/06/2026 13h00,05/06/2026 20h00,tour d'eau,planned
+Pointe-à-Pitre,Bas-du-Fort,2026-06-04 14:00,2026-06-04 20:00,réparation fuite,done
+Pointe-à-Pitre,Bas-du-Fort,05/06/2026 08h00,06/06/2026 08h00,maintenance réservoir,ongoing
+Pointe-à-Pitre,Henri-IV,2026-06-05 10:00,2026-06-05 16:00,casse canalisation,planned
+Pointe-à-Pitre,Henri-IV,04/06/2026 07h00,04/06/2026 13h00,tour d'eau,done
+Le Moule,Zevallos,2026-06-05 08:30,2026-06-05 15:00,réparation fuite,ongoing
+Le Moule,Zevallos,05/06/2026 16h00,05/06/2026 22h00,maintenance réservoir,planned
+Le Moule,Boisvin,2026-06-03 10:00,2026-06-03 18:00,casse canalisation,done
+Le Moule,Boisvin,05/06/2026 09h30,06/06/2026 09h30,tour d'eau,planned
+Le Moule,Pirogue,2026-06-04 09:00,2026-06-04 17:00,réparation fuite,done
+Capesterre-Belle-Eau,Routhiers,2026-06-05 07:30,2026-06-05 14:30,maintenance réservoir,ongoing
+Capesterre-Belle-Eau,Routhiers,05/06/2026 15h00,05/06/2026 21h00,casse canalisation,planned
+Capesterre-Belle-Eau,Grande-Plaine,2026-06-04 08:00,2026-06-04 16:00,réparation fuite,done
+Capesterre-Belle-Eau,Grande-Plaine,2026-06-05 11:00,2026-06-06 11:00,tour d'eau,planned
+Capesterre-Belle-Eau,Trianon,04/06/2026 14h00,04/06/2026 20h00,maintenance réservoir,done
+Basse-Terre,Rivière-des-Pères,2026-06-05 08:00,2026-06-05 16:00,casse canalisation,ongoing
+Basse-Terre,Rivière-des-Pères,05/06/2026 17h00,06/06/2026 06h00,réparation fuite,planned
+Basse-Terre,Morne-à-l'Eau,2026-06-03 08:00,2026-06-03 14:00,tour d'eau,done
+Basse-Terre,Morne-à-l'Eau,05/06/2026 10h00,05/06/2026 18h00,maintenance réservoir,planned
+Les Abymes,Perrin,2026-06-05 06:30,2026-06-05 12:30,réparation fuite,ongoing
+Les Abymes,Perrin,05/06/2026 13h30,05/06/2026 20h00,casse canalisation,planned
+Les Abymes,Boissard,2026-06-04 09:00,2026-06-04 15:00,maintenance réservoir,done
+Les Abymes,Boissard,2026-06-05 09:30,2026-06-06 09:30,tour d'eau,planned
+Petit-Bourg,Douville,2026-06-02 07:00,2026-06-02 13:00,réparation fuite,done
+Petit-Bourg,Douville,2026-06-03 08:00,2026-06-03 16:00,casse canalisation,done
+Petit-Bourg,Belle-Plaine,2026-06-05 08:00,2026-06-05 14:00,maintenance réservoir,ongoing
+Petit-Bourg,Belle-Plaine,05/06/2026 15h00,06/06/2026 15h00,tour d'eau,planned
