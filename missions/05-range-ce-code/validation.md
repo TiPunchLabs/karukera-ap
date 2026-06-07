@@ -44,7 +44,31 @@ uv run python -c "from karukera_alertes.dates import parse_date; print('OK')"
 
 ---
 
-**4. Les tests pytest passent**
+**4. `quake_report.py` importe la boîte géographique depuis le package**
+
+```bash
+grep -q "from karukera_alertes.config import" scripts/quake_report.py && \
+! grep -qE "^LON_MIN *=" scripts/quake_report.py && \
+echo OK
+```
+
+*Les bornes `LON_MIN`…`LAT_MAX` ne sont plus codées en dur dans `quake_report.py` —
+elles viennent de `config.py`. Plus de constante géographique dupliquée dans un script.*
+
+---
+
+**5. `show_contacts.py` importe le chemin des données depuis le package**
+
+```bash
+grep -q "from karukera_alertes.config import DATA_DIR" scripts/show_contacts.py && echo OK
+```
+
+*Le chemin `data/` n'est plus codé en dur dans `show_contacts.py` — il vient de `config.py`.
+Les trois scripts importent désormais depuis `karukera_alertes`.*
+
+---
+
+**6. Les tests pytest passent**
 
 ```bash
 uv run pytest -q 2>&1 | grep -qE "[0-9]+ passed" && echo OK
@@ -54,7 +78,7 @@ uv run pytest -q 2>&1 | grep -qE "[0-9]+ passed" && echo OK
 
 ---
 
-**5. Ruff ne signale aucune erreur**
+**7. Ruff ne signale aucune erreur**
 
 ```bash
 uv run ruff check . && echo OK
@@ -64,7 +88,7 @@ uv run ruff check . && echo OK
 
 ---
 
-**6. Le script water_report fonctionne avec le package**
+**8. Le script water_report fonctionne avec le package**
 
 ```bash
 uv run python scripts/water_report.py data/coupures.csv > /dev/null && echo OK
@@ -74,7 +98,7 @@ uv run python scripts/water_report.py data/coupures.csv > /dev/null && echo OK
 
 ---
 
-**7. L'historique Git contient un commit de type `refactor:`**
+**9. L'historique Git contient un commit de type `refactor:`**
 
 ```bash
 git log --oneline | grep -qE "^[0-9a-f]+ refactor:" && echo OK
@@ -84,7 +108,7 @@ git log --oneline | grep -qE "^[0-9a-f]+ refactor:" && echo OK
 
 ---
 
-**8. La branche de travail a été mergée et supprimée**
+**10. La branche de travail a été mergée et supprimée**
 
 ```bash
 ! git branch | grep -q "refactor/shared-package" && echo OK

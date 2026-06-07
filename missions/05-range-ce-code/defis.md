@@ -37,10 +37,13 @@ git checkout mission-04-done
 **Objectif :** À partir de l'état `mission-04-done`, reproduire le refactoring :
 
 1. Créer une branche de travail.
-2. Créer les trois modules dans `src/karukera_alertes/`.
-3. Faire importer `water_report.py` depuis le package.
+2. Créer les trois modules dans `src/karukera_alertes/` (`dates`, `config` avec les
+   chemins **et** la boîte géographique, `io_utils`).
+3. Faire importer les **trois** scripts depuis le package : `water_report.py`
+   (dates + config + io_utils), `quake_report.py` (la bbox depuis `config`), et
+   `show_contacts.py` (le chemin `data/` depuis `config`).
 4. Corriger les tests pour qu'ils restent verts.
-5. Installer ruff, corriger ce qu'il signale, formater.
+5. Installer ruff, formater le projet, et vérifier que `ruff check .` passe au vert.
 6. Commiter avec un message Conventional Commits, merger, supprimer la branche.
 
 **Preuve attendue :** Tous les critères de `validation.md` passent au vert dans ton

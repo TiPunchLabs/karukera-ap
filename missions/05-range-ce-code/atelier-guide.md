@@ -7,28 +7,33 @@
 ## Modèle mental
 
 ```
-AVANT (Arc 1, missions 01-04)        APRÈS (fin de cet atelier)
-
-scripts/show_contacts.py             src/karukera_alertes/
-scripts/quake_report.py              ├── __init__.py        (package vide)
-scripts/water_report.py              ├── config.py          (constantes partagées)
-                                     ├── dates.py           (parse_date partagé)
-3 scripts = 3 copies de              └── io_utils.py        (écriture atomique)
-  - la logique de parsing de dates
-  - les constantes (seuils, chemins) scripts/*.py           (orchestration)
-  - l'écriture atomique              └── importent depuis karukera_alertes
+AVANT (Arc 1, missions 01-04)              APRÈS (fin de cet atelier)
+chaque script a résolu ses besoins
+d'infra dans son coin :                     src/karukera_alertes/
+                                            ├── __init__.py   (package)
+show_contacts.py  chemin "data/" en dur     ├── config.py     (REFERENCE_NOW, chemins,
+quake_report.py   bbox LON_MIN…LAT_MAX,     │                  bbox LON_MIN…LAT_MAX)
+                  chemins en dur            ├── dates.py      (parse_date partagé)
+water_report.py   parse_date + FORMAT_*,    └── io_utils.py   (write_report_atomic)
+                  écriture atomique,
+                  REFERENCE_NOW             scripts/*.py  (orchestration) importent
+                                            chacun ce qui les concerne :
+rien n'est partagé : le prochain            ├─ water     ← dates + config + io_utils
+module qui en a besoin devra recopier       ├─ quake     ← config (bbox)
+                                            └─ contacts  ← config (DATA_DIR)
 ```
 
 **Ce que fait chaque étape :**
 
 1. Créer la branche `refactor/shared-package`
 2. Extraire `parse_date` vers `src/karukera_alertes/dates.py`
-3. Extraire les constantes vers `src/karukera_alertes/config.py`
+3. Extraire les constantes vers `src/karukera_alertes/config.py` (chemins + bbox)
 4. Extraire l'écriture atomique vers `src/karukera_alertes/io_utils.py`
-5. Faire importer les scripts depuis le package
-6. Corriger les tests — dette de la mission 04 remboursée
-7. Installer ruff, corriger ce qu'il signale
-8. Merger la branche et supprimer le tag de fin
+5. Faire importer `water_report.py` depuis le package
+6. Dédupliquer aussi `quake_report.py` (bbox) et `show_contacts.py` (chemin data)
+7. Corriger les tests — dette de la mission 04 remboursée
+8. Installer ruff, voir le linter au travail, formater le projet
+9. Merger la branche — le tag de fin est posé dans `validation.md`
 
 ------
 
@@ -81,8 +86,10 @@ git branch
 ## Étape 2 — Extraire `parse_date` vers `dates.py`
 
 **Intention :** Mettre la fonction de parsing de dates dans un module partagé du package.
-Tous les scripts importeront depuis ce seul endroit. Corriger un bug de date = corriger
-un fichier.
+Aujourd'hui seul `water_report.py` parse des dates au format SMGEAG — mais c'est exactement
+le genre de brique que le prochain module qui lira un CSV daté voudra réutiliser. En la
+sortant maintenant, on évite qu'elle soit recopiée plus tard. Corriger un bug de date =
+corriger un fichier.
 
 Crée `src/karukera_alertes/dates.py` :
 
@@ -172,8 +179,11 @@ uv run python -c "from karukera_alertes.dates import parse_date; print(parse_dat
 
 ## Étape 3 — Extraire les constantes vers `config.py`
 
-**Intention :** Regrouper toutes les constantes partagées — l'horloge de référence,
-les chemins de dossiers, la boîte géographique Guadeloupe — dans un seul fichier.
+**Intention :** Regrouper toutes les constantes partagées dans un seul fichier :
+l'horloge de référence (`REFERENCE_NOW`, jusque-là dans `water_report.py`), les chemins
+de dossiers (`data/`, `reports/`, codés en dur dans plusieurs scripts), et la boîte
+géographique Guadeloupe (les bornes `LON_MIN`…`LAT_MAX`, aujourd'hui enfouies dans
+`quake_report.py` alors que tout le produit en aura besoin).
 
 Crée `src/karukera_alertes/config.py` :
 
@@ -286,11 +296,13 @@ OK
 
 ------
 
-## Étape 5 — Faire importer les scripts depuis le package
+## Étape 5 — Faire importer `water_report.py` depuis le package
 
 **Intention :** Remplacer les définitions dupliquées dans `water_report.py` par des
-imports depuis le package. Les fonctions `parse_date`, `REFERENCE_NOW`, `REPORTS_DIR` et
-`write_report_atomic` proviennent maintenant du package — plus de duplication.
+imports depuis le package. `parse_date`, `REFERENCE_NOW`, `REPORTS_DIR` et
+`write_report_atomic` proviennent maintenant du package — plus de duplication. On commence
+par `water_report.py` parce que c'est le script qui contenait le plus de briques à sortir ;
+les deux autres scripts suivent à l'étape 6.
 
 Voici le nouveau début de `scripts/water_report.py` (remplace les imports et les
 constantes en haut du fichier — les fonctions `load_outages`, `filter_active`,
@@ -302,15 +314,22 @@ constantes en haut du fichier — les fonctions `load_outages`, `filter_active`,
 import argparse
 import csv
 import sys
+from datetime import datetime, timedelta
 
 from karukera_alertes.config import REFERENCE_NOW, REPORTS_DIR
 from karukera_alertes.dates import parse_date
 from karukera_alertes.io_utils import write_report_atomic
 ```
 
+> ⚠️ **Garde `from datetime import datetime, timedelta`.** Le corps du fichier en a
+> toujours besoin : `format_duration()` calcule un `timedelta`, et `main()` appelle
+> `datetime.fromisoformat()` pour l'argument `--reference-now`. On ne supprime que
+> l'import de `os` (l'écriture atomique passe désormais par `io_utils`).
+
 Supprime les lignes suivantes qui étaient dans le fichier (elles viennent maintenant du
 package) :
 
+- `import os` — l'écriture atomique passe maintenant par `write_report_atomic`
 - `REFERENCE_NOW = datetime(2026, 6, 5, 9, 0)` — maintenant dans `config.py`
 - `FORMAT_ISO = "%Y-%m-%d %H:%M"` — maintenant dans `dates.py`
 - `FORMAT_FR  = "%d/%m/%Y %Hh%M"` — maintenant dans `dates.py`
@@ -361,7 +380,100 @@ grep -rn "strptime" scripts/
 
 ------
 
-## Étape 6 — Corriger les tests
+## Étape 6 — Dédupliquer `quake_report.py` et `show_contacts.py`
+
+**Intention :** Le package ne sert à rien si un seul script l'utilise. Deux autres scripts
+contiennent encore des constantes qui appartiennent désormais à `config.py` : la boîte
+géographique dans `quake_report.py` et le chemin `data/` dans `show_contacts.py`. On les
+fait importer depuis le package — c'est ce qui rend le modèle mental « les trois scripts
+importent ce qui les concerne » réellement vrai.
+
+> 💡 **Pourquoi pas l'écriture atomique pour `quake_report.py` ?**
+> Parce que `quake_report.py` n'écrit aucun fichier : il affiche son rapport sur la sortie
+> standard (`print`). Il n'a donc rien à importer depuis `io_utils`. La seule duplication
+> à traiter ici, c'est la boîte géographique. On ne déplace que ce qui existe vraiment —
+> pas de zèle.
+
+### 6.1 — `quake_report.py` importe la bbox depuis `config.py`
+
+Voici le nouveau début de `scripts/quake_report.py` (remplace les imports **et** le bloc
+de constantes géographiques en haut du fichier — toutes les fonctions
+`load_quakes`, `is_near_guadeloupe`, `is_significant`, `format_quake`, `main` restent
+inchangées) :
+
+```python
+"""Report significant earthquakes near Guadeloupe from a USGS GeoJSON export."""
+
+import json
+import sys
+from datetime import datetime, timezone
+
+from karukera_alertes.config import LON_MIN, LON_MAX, LAT_MIN, LAT_MAX
+```
+
+Supprime le bloc qui était dans le fichier (il vient maintenant de `config.py`) :
+
+```python
+# --- Geographic bounding box for the Guadeloupe region ---
+# Generous box covering Guadeloupe and the immediate arc segment
+LON_MIN = -62.0
+LON_MAX = -61.0
+LAT_MIN = 15.5
+LAT_MAX = 16.7
+```
+
+> 💡 **Garde `from datetime import datetime, timezone`.** `format_quake()` convertit
+> l'horodatage epoch des séismes avec `datetime.fromtimestamp(..., tz=timezone.utc)` —
+> ces deux noms restent utilisés. Le rapport séismes lit ses dates depuis un champ epoch
+> (millisecondes), **pas** au format SMGEAG : il n'utilise donc pas `parse_date`, et il
+> n'a rien à importer depuis `dates.py`. On ne déplace que ce qui est réellement partagé.
+
+Teste que le script produit le même rapport qu'en mission 02 :
+
+```bash
+uv run python scripts/quake_report.py data/usgs-week.json 4.0
+```
+
+**Sortie attendue :** les 4 séismes proches de la Guadeloupe, comme en mission 02.
+
+### 6.2 — `show_contacts.py` importe `DATA_DIR` depuis `config.py`
+
+`show_contacts.py` (mission 01) est un script plat : du code au niveau du module, sans
+fonctions. Le seul changement ici est de remplacer le chemin codé en dur par la constante
+partagée. Ajoute l'import en haut, juste après `import sys` :
+
+```python
+import csv
+import sys
+
+from karukera_alertes.config import DATA_DIR
+```
+
+Puis remplace la ligne du chemin dans le corps du script :
+
+```python
+# Avant (mission 01) :
+# csv_path = "data/contacts.csv"
+
+# Après (mission 05) :
+csv_path = DATA_DIR / "contacts.csv"
+```
+
+Teste que le script fonctionne toujours :
+
+```bash
+uv run python scripts/show_contacts.py Sainte-Anne
+```
+
+**Sortie attendue :** les 4 contacts de Sainte-Anne, comme en mission 01.
+
+> ✅ **Checkpoint :** `quake_report.py` et `show_contacts.py` tournent sans erreur et
+> n'ont plus de constante partagée codée en dur. Les trois scripts importent maintenant
+> depuis `karukera_alertes`.
+
+------
+
+## Étape 7 — Corriger les tests
 
 **Intention :** Les tests doivent toujours passer après le refactoring — c'est la preuve
 qu'on n'a rien cassé. La dette de la mission 04 est partiellement remboursée : le package
@@ -472,7 +584,7 @@ tests/test_water_report.py::test_invalid_date_raises_value_error PASSED
 
 ------
 
-## Étape 7 — Installer ruff et corriger le code
+## Étape 8 — Installer ruff, le voir travailler, formater
 
 **Intention :** Ruff est un linter et formateur Python ultra-rapide. Il joue le rôle du
 relecteur infatigable qui vérifie la qualité du code selon des règles cohérentes —
@@ -491,43 +603,81 @@ Lance la vérification :
 uv run ruff check .
 ```
 
-Ruff va probablement signaler au moins un problème dans ton code. Exemple typique sur
-un code de débutant :
+**Sortie attendue :**
 
 ```
-F401 [*] `datetime.timedelta` imported but unused
- --> scripts/water_report.py:6:22
+All checks passed!
+```
+
+> ✅ C'est normal — et c'est une bonne nouvelle. Si tu as suivi le guide, ruff ne trouve
+> aucune erreur : le code a été relu à chaque mission, et le refactoring n'a laissé aucun
+> import inutilisé (on a justement gardé `timedelta` et `timezone` parce qu'ils servent
+> encore). Un `ruff check` vert sur du code propre, ce n'est pas un échec du linter —
+> c'est exactement ce qu'on veut en CI.
+
+**Voir ruff travailler (démonstration contrôlée).** Pour observer ce que ruff détecte,
+introduis volontairement une faute. Ajoute un import inutile en tête de
+`scripts/show_contacts.py` (par exemple `import os` juste après `import sys`) :
+
+```python
+import csv
+import sys
+import os          # ← import volontairement inutile pour la démo
+```
+
+Relance la vérification sur ce fichier :
+
+```bash
+uv run ruff check scripts/show_contacts.py
+```
+
+**Sortie attendue :**
+
+```
+F401 [*] `os` imported but unused
+ --> scripts/show_contacts.py:5:8
   |
-4 | import csv
-5 | import sys
-6 | from datetime import timedelta
-  |                      ^^^^^^^^^
-help: Remove unused import: `datetime.timedelta`
+3 | import csv
+4 | import sys
+5 | import os
+  |        ^^
+help: Remove unused import: `os`
 
 Found 1 error.
 [*] 1 fixable with the `--fix` option.
 ```
 
-Ce que ruff dit ici : le module `timedelta` est importé mais jamais utilisé dans le fichier.
-C'est un résidu de la mission 03 qu'on n'a pas nettoyé. Supprime la ligne d'import
-concernée.
-
-Tu peux aussi laisser ruff corriger automatiquement les erreurs marquées `[*]` :
+Voilà ruff au travail : `F401` signale un import présent mais jamais utilisé. Le marqueur
+`[*]` indique que ruff sait corriger tout seul. Laisse-le faire, puis vérifie :
 
 ```bash
-uv run ruff check --fix .
+uv run ruff check --fix scripts/show_contacts.py
+uv run ruff check scripts/show_contacts.py
 ```
 
-Puis lance le formateur pour uniformiser le style :
+**Sortie attendue après correction :**
+
+```
+All checks passed!
+```
+
+> 💡 **Pourquoi cette démo ?** Sur un code propre, le linter est silencieux — on ne *voit*
+> pas ce qu'il fait. Introduire une faute maîtrisée puis la corriger permet de comprendre
+> concrètement ce que ruff détecte et comment `--fix` le résout, sans attendre de tomber
+> sur un vrai bug.
+
+**Puis le formateur.** Le formateur uniformise la mise en forme — il ne change pas le
+*sens* du code, seulement son apparence. Les scripts des missions 01 à 04 ont été écrits
+à la main : certains ont des espacements que ruff normalise.
 
 ```bash
 uv run ruff format .
 ```
 
-**Sortie attendue (si des fichiers sont reformatés) :**
+**Sortie attendue (à titre indicatif — ton compte peut différer selon ce que tu as tapé) :**
 
 ```
-2 files reformatted, 5 files already formatted
+4 files reformatted, 5 files left unchanged
 ```
 
 Vérifie que tout est propre :
@@ -540,7 +690,7 @@ uv run ruff check . && uv run ruff format --check . && echo "Ruff clean"
 
 ```
 All checks passed!
-7 files already formatted
+9 files already formatted
 Ruff clean
 ```
 
@@ -559,12 +709,13 @@ Ruff clean
 > formateur supprime les débats stériles sur le style et les diffs inutiles entre
 > préférences individuelles.
 
-> ✅ **Checkpoint :** `ruff check .` n'affiche aucune erreur. `ruff format --check .`
-> dit `X files already formatted`.
+> ✅ **Checkpoint :** `ruff check .` affiche `All checks passed!`. `ruff format --check .`
+> dit `X files already formatted`. (Si tu as fait la démo `import os`, assure-toi de
+> l'avoir bien retiré avec `--fix` avant de continuer.)
 
 ------
 
-## Étape 8 — Commiter et merger la branche
+## Étape 9 — Commiter et merger la branche
 
 **Intention :** Sauvegarder le travail sur la branche avec un commit clair, puis merger
 sur `main` et supprimer la branche de travail.
@@ -590,9 +741,11 @@ git add src/karukera_alertes/dates.py \
         src/karukera_alertes/config.py \
         src/karukera_alertes/io_utils.py \
         scripts/water_report.py \
+        scripts/quake_report.py \
+        scripts/show_contacts.py \
         tests/conftest.py \
         tests/test_water_report.py \
-        pyproject.toml
+        pyproject.toml uv.lock
 git commit -m "refactor: extract shared package (dates, config, io_utils)"
 ```
 
@@ -600,7 +753,7 @@ git commit -m "refactor: extract shared package (dates, config, io_utils)"
 
 ```
 [refactor/shared-package xxxxxxx] refactor: extract shared package (dates, config, io_utils)
- 7 files changed, ...
+ 10 files changed, ...
 ```
 
 Reviens sur `main` et merge :
