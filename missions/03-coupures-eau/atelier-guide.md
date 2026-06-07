@@ -455,7 +455,7 @@ uv run python scripts/water_report.py
 
 Le rapport complet doit s'afficher. Vérifie que :
 - Les communes apparaissent dans l'ordre alphabétique
-- Les coupures de Sainte-Anne **n'apparaissent pas** dans le rapport (uniquement des coupures `done` pour Dubedou et Beauregard au 2026-06-02/03 — attend la suite pour comprendre)
+- Sainte-Anne **apparaît** dans le rapport : Bel-Air (EN COURS) et Beauregard + Bel-Air (PLANIFIÉES) y figurent — seuls les quartiers dont **toutes** les coupures sont `done` (Dubedou, Pirogue, Trianon, Douville) sont absents du rapport
 
 > 💡 **Concept — `timedelta` :**
 > Soustraire deux `datetime` donne un `timedelta` : `end - start`.
@@ -806,8 +806,9 @@ water-2026-06-05.txt
 ```
 
 > ✅ **Checkpoint :** Le rapport s'affiche et le fichier `reports/water-2026-06-05.txt` est
-> créé. 21 coupures actives, 7 communes, Dubedou et Douville (quartiers avec seulement des
-> coupures `done`) sont absents. Les coupures multi-journées apparaissent avec leur durée.
+> créé. 21 coupures actives, 7 communes. Les quartiers dont toutes les coupures sont `done`
+> (Dubedou, Pirogue, Trianon, Douville) sont absents. Les coupures multi-journées apparaissent
+> avec leur durée.
 
 > 💡 **Concept — `with open()` et context manager :**
 > ```python

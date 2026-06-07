@@ -87,6 +87,8 @@ uv run python scripts/water_report.py data/coupures.csv
 
 4. Étends `parse_date()` pour gérer ce troisième format en plus des deux existants.
 
+> ⚠️ **Attention :** le nouveau format utilise aussi des tirets — il doit être distingué du format ISO sans `try/except` (regarde où se trouve l'année dans la chaîne).
+
 5. Vérifie que le rapport produit après correction est cohérent — Zevallos doit
    apparaître avec ses bonnes heures.
 

@@ -6,8 +6,8 @@
 
 ## 🎫 Ticket — Rudy Maximin
 
-**Contexte :** Ce matin, Élodie a eu la mairie de Sainte-Anne au téléphone. Mme Largitte,
-la DGS, voulait savoir quels quartiers sont privés d'eau en ce moment — et jusqu'à quand.
+**Contexte :** Ce matin, la mairie de Sainte-Anne a rappelé. Nadège Cornély, la secrétaire
+générale, voulait savoir quels quartiers sont privés d'eau en ce moment — et jusqu'à quand.
 Elle avait appelé le SMGEAG directement, n'avait eu personne, et cherchait une autre source.
 
 Ce n'est pas un cas isolé. Le SMGEAG envoie chaque semaine un export de leurs coupures
@@ -48,11 +48,11 @@ explication supplémentaire.
 
 Il est 9h45. Rudy pose son téléphone et tape un message dans le canal Slack de l'équipe.
 
-Élodie vient de lui faire un résumé de l'appel : Mme Largitte, la DGS de la mairie de
-Sainte-Anne, avait besoin de savoir si des quartiers de sa commune étaient en ce moment
-sans eau, et si d'autres allaient l'être dans la journée. Elle coordonne les équipes terrain
-et elle ne peut pas appeler le SMGEAG à chaque fois — les lignes sont saturées les jours de
-maintenance.
+Élodie vient de lui faire un résumé de l'appel : Nadège Cornély, la secrétaire générale de
+la mairie de Sainte-Anne, avait besoin de savoir si des quartiers de sa commune étaient en ce
+moment sans eau, et si d'autres allaient l'être dans la journée. Elle coordonne les équipes
+terrain et elle ne peut pas appeler le SMGEAG à chaque fois — les lignes sont saturées les
+jours de maintenance.
 
 — Le SMGEAG nous envoie leur export toutes les semaines, dit Marco, qui a rejoint la
 conversation. Le problème c'est que personne ne peut lire ce fichier en cinq secondes.
