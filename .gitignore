@@ -1,0 +1,8 @@
+# OS / editors
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# Claude Code local settings
+.claude/settings.local.json
