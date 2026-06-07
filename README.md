@@ -130,7 +130,7 @@ les fichiers statiques de chaque mission.
 |---|---|---|
 | 16 | « Jessica refuse de merger sans tests » | pytest : fixtures, mocks, couverture, TDD |
 | 17 | « Le calcul de distance est copié trois fois » | repo annexe `karukera-geo` : packaging, pyproject, versioning |
-| 18 | « Plus personne ne casse le main » | CI GitHub Actions, pre-commit, PR + revue de code |
+| 18 | « Plus personne ne casse le main » | CI GitHub Actions, pre-commit, PR + revue de Jessica (IA) |
 | 19 | « Ce module fait peur à tout le monde » | refactoring, code smells, patterns, mypy strict |
 | 20 | « Le stagiaire doit pouvoir contribuer » 🏁 | docs, CONTRIBUTING — vous faites la revue de code |
 

@@ -174,7 +174,7 @@ mission ne repart jamais d'un repo vide, sauf la mission 00 qui crée le repo.
 
 > ⚠️ **Garde-fou de couverture.** Le parcours étant organisé par mission, le risque est
 > d'**oublier une compétence** parce qu'aucune histoire ne l'a appelée. La matrice
-> [`couverture-python.md`](couverture-python.md) garantit qu'aucun domaine du référentiel
+> [`couverture-python.md`](couverture-python.md) (créé avec le socle) garantit qu'aucun domaine du référentiel
 > « dev Python expérimenté » n'est orphelin (syntaxe et types · structures de données ·
 > fonctions et modules · POO · erreurs et robustesse · I/O et formats CSV/JSON/HTTP ·
 > typage statique · async · tests · qualité et outillage · packaging · Git et collaboration ·
@@ -265,7 +265,8 @@ kaleo-lfcs : **question → tiroir** (la question est la situation, le tiroir es
 
 **2 à 3 défis** chronométrés, **à livre fermé** : seules les **docs officielles Python**
 sont autorisées, l'atelier est **interdit**, l'IA refuse tout indice (§ 7). Les défis
-**mêlent plusieurs compétences**, comme une vraie panne. Chaque jeu de défis comporte
+**mêlent plusieurs compétences**, comme une vraie panne. **Par défaut : 2 défis ; 3 dès
+l'Arc 3 ou quand la mission mêle au moins 3 compétences.** Chaque jeu de défis comporte
 **toujours** :
 
 - un **« refaire de zéro »** : reproduire le livrable sans le guide, sous contrainte de temps ;
@@ -323,7 +324,7 @@ la répartition par arc y est canonique. Cinq commandes :
 | `/brief NN` | **Rudy** (tous les arcs) | Présente la mission en ticket métier + contexte narratif. Ne donne **jamais** la solution technique, même sur demande. |
 | `/coup-de-main` | **Marco** (Arcs 1-2) puis **Jessica** (Arcs 3-5) | Débloque par questions socratiques et indices gradués. Interdit de donner le code de la solution. |
 | `/revue` | **Marco** (Arcs 1-2) puis **Jessica** (Arcs 3-5) | Revue du diff courant : exigeante, pointe les vrais problèmes, demande des corrections avant « merge ». |
-| `/valide NN` | **— (hors personnage)** | Exécute la checklist de `validation.md` et rapporte vert/rouge de façon **neutre**. Tout vert : célèbre + tag. |
+| `/valide NN` | **— (hors personnage)** | Exécute la checklist de `validation.md` et rapporte vert/rouge de façon **neutre**. Tout vert : confirmation factuelle du succès (pas de mise en scène), puis proposition du tag. |
 | `/retro` | **Toute l'équipe** | Fin d'arc : rétrospective, bilan des compétences, teasing de l'arc suivant. Composition par arc dans `personnages.md`. |
 
 > 💡 **Note — bascule Marco → Jessica.** Marco mène `/coup-de-main` et `/revue` aux **Arcs
@@ -342,6 +343,7 @@ la répartition par arc y est canonique. Cinq commandes :
    2. **pointer la zone** (« regarde ce qui se passe quand la source ne répond pas ») ;
    3. **nommer le concept** (« ce dont tu as besoin, ça s'appelle un *context manager* ») ;
    4. **montrer un exemple analogue hors contexte** (un cas voisin, jamais le code de la mission).
+      Si l'exemple analogue résout directement le problème de la mission, c'est trop proche — reculer d'un palier.
    On ne descend d'un palier que si le précédent n'a pas débloqué.
 4. **Justesse technique avant récit.** L'IA reste dans l'univers, mais ne **sacrifie jamais
    la justesse technique au récit**. Si le rôle et l'exactitude entrent en tension,
@@ -363,7 +365,7 @@ recette*. Une bonne checklist dit « le endpoint répond 200 sur `/alertes` », 
 |---|---|---|
 | **Formative** | `validation.md` (par mission) | Critères objectifs, chacun vérifié par une commande. L'apprenant constate lui-même l'état avant de cocher. |
 | **Sommative** | `defis.md` (par mission) | Livre fermé, chronométrés, compétences mêlées. Les défis de débogage exigent **la preuve** (ligne de log, sortie de pdb), jamais l'affirmation. |
-| **Capstone** | Mission 24 | Cycle complet en autonomie (brief → conception → TDD → PR → revue → release), évalué par la **revue finale de Jessica** + la checklist. C'est l'évaluation terminale. |
+| **Capstone** | Mission 24 | Cycle complet en autonomie (brief → conception → TDD → PR → revue → release), évalué par la **revue finale de Jessica** + la checklist. C'est l'évaluation terminale. En cas de désaccord entre la revue de Jessica et la checklist de validation, la checklist prime (état observable) ; la revue de Jessica peut exiger des corrections supplémentaires avant de considérer la mission conclue narrativement. |
 
 Ce qui est volontairement **écarté pour l'instant** (mais que la structure ne doit pas
 empêcher d'ajouter plus tard) : scripts de validation automatiques, journal de compétences
