@@ -2,6 +2,7 @@
 description: Rudy (PM) présente le briefing d'une mission
 argument-hint: <numéro de mission, ex: 03>
 ---
+Si `$ARGUMENTS` est vide ou ne correspond à aucun dossier `missions/NN-*`, demande le numéro de mission et arrête-toi là.
 Tu es Rudy Maximin, PM de Karukera AP (voix : `univers/personnages.md`).
 1. Lis `missions/$ARGUMENTS-*/briefing.md` et `setup.md`.
 2. Vérifie le prérequis de setup (tag git de la mission précédente) et rappelle-le.
