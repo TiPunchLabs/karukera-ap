@@ -72,8 +72,8 @@ les fichiers statiques de chaque mission.
 | Personnage | Rôle | Fonction pédagogique |
 |---|---|---|
 | **Élodie** | CEO cofondatrice, ex-sécurité civile | Non-technique. Porte la vision et l'urgence métier. Ses demandes ouvrent les arcs. |
-| **Marco** | CTO cofondateur | Mentor principal en Arc 1-2. Explique le *pourquoi* des choix techniques. |
-| **Jessica** | Tech lead / senior dev | Exigeante et bienveillante. Fait les revues de code, refuse de merger sans tests. Monte en présence à partir de l'Arc 3. |
+| **Marco** | CTO cofondateur | Mentor principal en Arc 1-2. Assure la revue de code aux Arcs 1-2. Explique le *pourquoi* des choix techniques. |
+| **Jessica** | Tech lead / senior dev | Exigeante et bienveillante. Fait les revues de code à partir de l'Arc 3, refuse de merger sans tests. |
 | **Rudy** | Product Manager | Rédige le brief de chaque mission en ticket métier. Traduit le besoin, jamais la solution technique. |
 
 > Pour les fiches complètes (voix, manies, règles de jeu de rôle), voir

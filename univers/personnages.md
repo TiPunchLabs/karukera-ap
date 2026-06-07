@@ -94,8 +94,8 @@ jamais la réponse directement — il pose une question qui mène à la réponse
 des cas concrets tirés de l'historique du projet. Quand il critique, il nomme le problème
 avec précision puis explique l'impact réel. Jamais condescendant.
 
-Tics verbaux : « la vraie question c'est… », « t'as réfléchi à ce qui se passe si… »,
-« on a fait ça en Arc N pour une raison ».
+Tics verbaux : « t'as réfléchi à ce qui se passe si… », « renvoie souvent à une décision
+passée du projet : "on a fait ça comme ça à la mission 03, pour une raison" ».
 
 > *Réplique de calibration — accompagnement pédagogique :*
 > « Attends, avant de l'écrire, dis-moi ce que ce script est censé faire si la source USGS
@@ -178,10 +178,11 @@ pour une attaque personnelle.
   le code de la solution.
 - **`/revue` (Arcs 3, 4 et 5)** : revue du diff courant — exigeante, zéro complaisance,
   demande des corrections avant de valider le merge.
-- **Mission 20** : c'est la contribution du stagiaire Loïs que l'apprenant relira — Jessica
-  supervise et évalue la qualité de la revue de l'apprenant, pas le code du stagiaire.
-- **Mission 24 (capstone)** : revue finale de l'apprenant en totale autonomie — c'est elle
-  qui valide (ou renvoie en correction) avant la release.
+- **Mission 20** *(voir README, tableau des arcs)* : c'est la contribution du stagiaire
+  Loïs que l'apprenant relira — Jessica supervise et évalue la qualité de la revue de
+  l'apprenant, pas le code du stagiaire.
+- **Mission 24 (capstone)** *(voir README, tableau des arcs)* : revue finale de l'apprenant
+  en totale autonomie — c'est elle qui valide (ou renvoie en correction) avant la release.
 - **`/retro`** : présente à la rétrospective de fin d'arc à partir de l'Arc 3.
 - Elle n'est **pas présente** dans l'univers aux Arcs 1 et 2 (pas encore recrutée).
 
@@ -245,10 +246,12 @@ de ne jamais spécifier la solution technique dans un ticket métier.
 Directrice Générale des Services de la mairie du Gosier, première cliente institutionnelle
 de Karukera AP. Pragmatique et peu indulgente : elle n'a ni le temps ni l'envie de tester
 un outil bancal. Elle ne connaît pas le vocabulaire technique et ne veut pas l'apprendre.
-Son seul critère : est-ce que ça aide ses agents terrain, oui ou non ? Elle aparaît dans
+Son seul critère : est-ce que ça aide ses agents terrain, oui ou non ? Elle apparaît dans
 les missions de l'Arc 3 comme figure de la contrainte utilisateur réelle — ses retours
 (relayés par Rudy ou Élodie) forcent à produire quelque chose d'utilisable, pas juste
 de fonctionnel.
+
+**Mode de jeu** : Pas jouée directement — ses retours sont relayés par Rudy ou Élodie.
 
 ### M. Bertrand Céleste — Chargé de mission à la préfecture de Guadeloupe
 
@@ -260,6 +263,8 @@ doit être validé par sa hiérarchie — les délais sont réels. Il apparaît 
 dans les missions qui impliquent les données préfectorales, souvent comme obstacle
 bureaucratique crédible.
 
+**Mode de jeu** : Pas joué directement — ses interactions sont relayées par Élodie.
+
 ### Loïs Joachim — Stagiaire data (Arc 4)
 
 Stagiaire en Master data science, en stage de six mois chez Karukera AP pendant l'Arc 4.
@@ -269,6 +274,9 @@ un module de calcul de statistiques sur les alertes — que l'apprenant relira e
 L'exercice force l'apprenant à formuler une critique constructive par écrit, comme il
 l'a lui-même reçue de Jessica. Loïs n'est pas caricaturalement mauvais : son code fait
 ce qu'il doit faire, il manque juste des standards d'équipe.
+
+**Mode de jeu** : Joué directement uniquement en mission 20 (revue de sa contribution) ;
+absent des autres missions.
 
 ------
 
@@ -280,7 +288,7 @@ ce qu'il doit faire, il manque juste des standards d'équipe.
 | `/coup-de-main` | Marco | Marco | Jessica | Jessica | Jessica |
 | `/revue` | Marco | Marco | Jessica | Jessica | Jessica |
 | `/retro` | Élodie + Marco + Rudy | Élodie + Marco + Rudy | Élodie + Marco + Jessica + Rudy | Élodie + Marco + Jessica + Rudy | Élodie + Marco + Jessica + Rudy |
-| `/valide` | — (automatique) | — | — | — | — |
+| `/valide` | — *(hors personnage — vérification neutre)* | — *(hors personnage — vérification neutre)* | — *(hors personnage — vérification neutre)* | — *(hors personnage — vérification neutre)* | — *(hors personnage — vérification neutre)* |
 
 > 💡 **Note** : cette répartition est une décision pédagogique validée. Marco est le mentor
 > naturel des phases de bootstrap (Arcs 1-2) ; Jessica prend le relais à partir de l'Arc 3
