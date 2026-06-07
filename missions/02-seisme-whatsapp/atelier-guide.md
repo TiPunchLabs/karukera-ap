@@ -13,10 +13,10 @@
   │ {                │          │ liste de 15 features        │    │ Karukera AP —         │
   │  "features": [   │ json.    │ [                           │    │ Earthquake Report     │
   │   { "properties":│ load()   │   { "properties": {        │    │ ──────────────────    │
-  │      "mag": 4.9, │ ──────►  │       "mag": 4.9,          │    │ M4.9 | 2026-06-03 ... │
-  │      "place":...,│          │       "place": "Capesterre" │    │   depth: 10 km | ...  │
+  │      "mag": 4.9, │ ──────►  │       "mag": 4.9,          │    │ M5.1 | 2026-06-02 ... │
+  │      "place":...,│          │       "place": "Capesterre" │    │   depth: 28 km | ...  │
   │      "time": ... │          │     },                      │─►  │                       │
-  │   },             │          │     "geometry": {           │    │ M5.1 | 2026-06-02 ... │
+  │   },             │          │     "geometry": {           │    │ M4.9 | 2026-06-02 ... │
   │   ...            │          │       "coordinates":        │    │   depth: 28 km | ...  │
   │  ]               │          │         [-61.51, 15.92, 10] │    │                       │
   │ }                │          │     }                       │    │ 4 earthquake(s) found │
@@ -130,7 +130,7 @@ Crée `scripts/quake_report.py` :
 """Report significant earthquakes near Guadeloupe from a USGS GeoJSON export."""
 
 import json
-import sys
+import sys  # imported here; first used at step 7 for sys.argv and sys.exit
 from datetime import datetime, timezone
 
 
@@ -276,20 +276,20 @@ conditions dans une boucle pour construire la liste filtrée.
 Ajoute `is_significant` après `is_near_guadeloupe` :
 
 ```python
-def is_significant(mag: float | None, min_mag: float) -> bool:
+def is_significant(mag: float, min_mag: float) -> bool:
     """Return True if the earthquake magnitude meets the threshold.
 
     Args:
-        mag: Earthquake magnitude (may be None for incomplete records).
+        mag: Earthquake magnitude.
         min_mag: Minimum magnitude threshold.
 
     Returns:
-        True if mag is not None and >= min_mag.
+        True if mag >= min_mag.
     """
-    if mag is None:
-        return False
     return mag >= min_mag
 ```
+
+> 💡 Ce script suppose des données propres — on verra en défi ce qui se passe quand elles ne le sont pas.
 
 Puis remplace le bloc de test en bas par un filtre réel :
 
@@ -304,7 +304,7 @@ for quake in quakes:
     coords = quake["geometry"]["coordinates"]
     lon, lat = coords[0], coords[1]
 
-    if is_near_guadeloupe(lon, lat) and is_significant(props.get("mag"), min_mag):
+    if is_near_guadeloupe(lon, lat) and is_significant(props["mag"], min_mag):
         nearby_significant.append(quake)
 
 print(f"Found {len(nearby_significant)} earthquakes near Guadeloupe with M >= {min_mag}.")
@@ -325,12 +325,9 @@ Found 4 earthquakes near Guadeloupe with M >= 4.0.
 > ✅ **Checkpoint :** 4 séismes passent le double filtre : zone + magnitude.
 
 > 💡 **Concept — conditions combinées :**
-> `if is_near_guadeloupe(lon, lat) and is_significant(props.get("mag"), min_mag):`
+> `if is_near_guadeloupe(lon, lat) and is_significant(props["mag"], min_mag):`
 > Les deux conditions doivent être vraies. Python évalue `and` en **court-circuit** :
 > si la première est fausse, il n'évalue pas la seconde.
->
-> `props.get("mag")` retourne `None` si la clé `"mag"` est absente — plus sûr que
-> `props["mag"]` qui lève une `KeyError`. `is_significant` gère `None` explicitement.
 
 ------
 
@@ -382,7 +379,7 @@ for quake in quakes:
     props = quake["properties"]
     coords = quake["geometry"]["coordinates"]
     lon, lat = coords[0], coords[1]
-    if is_near_guadeloupe(lon, lat) and is_significant(props.get("mag"), min_mag):
+    if is_near_guadeloupe(lon, lat) and is_significant(props["mag"], min_mag):
         nearby_significant.append(quake)
 
 # Sort most recent first
@@ -406,11 +403,11 @@ uv run python scripts/quake_report.py
 **Sortie attendue :**
 
 ```
-  M4.9 | 2026-06-03 07:14 UTC | 8 km SE of Capesterre-Belle-Eau, Guadeloupe
-       depth: 10 km | lon: -61.51 lat: 15.92
-
   M5.1 | 2026-06-02 19:55 UTC | 18 km WNW of Portsmouth, Dominica
        depth: 28 km | lon: -61.63 lat: 15.60
+
+  M4.9 | 2026-06-02 07:14 UTC | 8 km SE of Capesterre-Belle-Eau, Guadeloupe
+       depth: 10 km | lon: -61.51 lat: 15.92
 
   M4.2 | 2026-06-02 04:37 UTC | 22 km SW of Basse-Terre, Guadeloupe
        depth: 45 km | lon: -61.79 lat: 15.87
@@ -419,10 +416,11 @@ uv run python scripts/quake_report.py
        depth: 38 km | lon: -61.72 lat: 15.68
 ```
 
-Le M4.9 de Capesterre — le séisme du WhatsApp — apparaît en premier.
+Trois séismes sont survenus le mardi 2026-06-02 — dont le M4.9 de Capesterre, le
+séisme du WhatsApp.
 
 > ✅ **Checkpoint :** Les séismes sont triés du plus récent au plus ancien.
-> Le séisme de Capesterre apparaît en tête.
+> Le M5.1 de Dominique (19:55) précède le M4.9 de Capesterre (07:14) du même mardi.
 
 > 💡 **Concept — `sorted()` et `lambda` :**
 > `sorted(iterable, key=..., reverse=True)` retourne une **nouvelle liste triée**.
@@ -489,18 +487,16 @@ def is_near_guadeloupe(lon: float, lat: float) -> bool:
     return LON_MIN <= lon <= LON_MAX and LAT_MIN <= lat <= LAT_MAX
 
 
-def is_significant(mag: float | None, min_mag: float) -> bool:
+def is_significant(mag: float, min_mag: float) -> bool:
     """Return True if the earthquake magnitude meets the threshold.
 
     Args:
-        mag: Earthquake magnitude (may be None for incomplete records).
+        mag: Earthquake magnitude.
         min_mag: Minimum magnitude threshold.
 
     Returns:
-        True if mag is not None and >= min_mag.
+        True if mag >= min_mag.
     """
-    if mag is None:
-        return False
     return mag >= min_mag
 
 
@@ -551,7 +547,7 @@ def main() -> None:
         coords = quake["geometry"]["coordinates"]
         lon, lat = coords[0], coords[1]
 
-        if is_near_guadeloupe(lon, lat) and is_significant(props.get("mag"), min_mag):
+        if is_near_guadeloupe(lon, lat) and is_significant(props["mag"], min_mag):
             nearby_significant.append(quake)
 
     # --- Sort by time descending (most recent first) ---
@@ -564,14 +560,14 @@ def main() -> None:
     # --- Display ---
     separator = "=" * 60
     print(separator)
-    print(f"  Karukera AP — Earthquake Report")
+    print("  Karukera AP — Earthquake Report")
     print(f"  Source: {path}")
     print(f"  Filter: M >= {min_mag:.1f} | Near Guadeloupe")
     print(separator)
 
     if not sorted_quakes:
-        print(f"\n  No earthquakes found matching the criteria.")
-        print(f"  Try lowering the minimum magnitude threshold.\n")
+        print("\n  No earthquakes found matching the criteria.")
+        print("  Try lowering the minimum magnitude threshold.\n")
         sys.exit(0)
 
     print(f"\n  {len(sorted_quakes)} earthquake(s) found — most recent first:\n")
@@ -602,11 +598,11 @@ uv run python scripts/quake_report.py data/usgs-week.json 4.0
 
   4 earthquake(s) found — most recent first:
 
-  M4.9 | 2026-06-03 07:14 UTC | 8 km SE of Capesterre-Belle-Eau, Guadeloupe
-       depth: 10 km | lon: -61.51 lat: 15.92
-
   M5.1 | 2026-06-02 19:55 UTC | 18 km WNW of Portsmouth, Dominica
        depth: 28 km | lon: -61.63 lat: 15.60
+
+  M4.9 | 2026-06-02 07:14 UTC | 8 km SE of Capesterre-Belle-Eau, Guadeloupe
+       depth: 10 km | lon: -61.51 lat: 15.92
 
   M4.2 | 2026-06-02 04:37 UTC | 22 km SW of Basse-Terre, Guadeloupe
        depth: 45 km | lon: -61.79 lat: 15.87
@@ -646,9 +642,11 @@ Usage: uv run python scripts/quake_report.py <path> [min_mag]
 Example: uv run python scripts/quake_report.py data/usgs-week.json 4.0
 ```
 
-> ✅ **Checkpoint :** Les trois cas fonctionnent. Le M4.9 de Capesterre est en tête de
-> liste. Aucun séisme de Puerto Rico, de Trinidad ou des Lesser Antilles au nord n'apparaît.
-> Le seuil haut (9.9) produit un message clair sans erreur Python.
+> ✅ **Checkpoint :** Les trois cas fonctionnent. Quatre séismes s'affichent dans le bon
+> ordre : Dominique (19:55) puis Capesterre (07:14) puis Basse-Terre (04:37) du mardi
+> 2026-06-02, puis le M4.6 du 2026-05-30. Aucun séisme de Puerto Rico, de Trinidad ou des
+> Lesser Antilles au nord n'apparaît. Le seuil haut (9.9) produit un message clair sans
+> erreur Python.
 
 > 💡 **Concept — `if __name__ == "__main__":`**
 > Ce bloc garantit que `main()` n'est appelé que quand on exécute le script directement

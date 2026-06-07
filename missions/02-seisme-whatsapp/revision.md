@@ -163,10 +163,10 @@ indépendant du fuseau horaire.
 ```python
 from datetime import datetime, timezone
 
-time_ms = 1780470892000          # valeur de l'USGS
+time_ms = 1780384492000          # valeur de l'USGS (Capesterre M4.9)
 dt = datetime.fromtimestamp(time_ms / 1000, tz=timezone.utc)
 print(dt.strftime("%Y-%m-%d %H:%M UTC"))
-# → 2026-06-03 07:14 UTC
+# → 2026-06-02 07:14 UTC
 ```
 
 ------
@@ -224,10 +224,10 @@ Formats utiles : `%Y` (année), `%m` (mois), `%d` (jour), `%H` (heure), `%M` (mi
 
 ```python
 # FAUX — donne une date en ~l'an 58 000
-dt = datetime.fromtimestamp(1780470892000, tz=timezone.utc)
+dt = datetime.fromtimestamp(1780384492000, tz=timezone.utc)
 
 # CORRECT — diviser par 1000 d'abord
-dt = datetime.fromtimestamp(1780470892000 / 1000, tz=timezone.utc)
+dt = datetime.fromtimestamp(1780384492000 / 1000, tz=timezone.utc)
 ```
 
 ### Ordre [lon, lat] dans GeoJSON
