@@ -35,10 +35,9 @@ Toutes les missions du parcours figurent au moins une fois dans ce tableau.
 
 ## 🔎 Détail par mission — Arc 1 (missions 00-05)
 
-Les compétences sont listées mission par mission. Les pointeurs vers les étapes d'atelier et
-les défis seront complétés lors de la revue de cohérence finale de l'Arc 1 (Task 14 du plan de
-construction — voir `docs/superpowers/plans/2026-06-07-karukera-ap-socle-arc1.md`) — ils
-figurent ici sous la forme `*(pointeurs : à compléter en revue finale)*`.
+Les compétences sont listées mission par mission. Chaque pointeur renvoie à l'étape
+d'atelier (`atelier ét. N`) et au(x) défi(s) (`défi N`) où la compétence est réellement
+exercée, au format kaleo (`✅ atelier ét. N, défi N`).
 
 > Pour les Arcs 2-5, voir la règle de garde-fou ci-dessus.
 
@@ -46,10 +45,10 @@ figurent ici sous la forme `*(pointeurs : à compléter en revue finale)*`.
 
 | Compétence exercée | Pointeurs |
 |---|---|
-| Installer et utiliser **uv** pour créer un environnement virtuel et gérer les dépendances | *(pointeurs : à compléter en revue finale)* |
-| Initialiser un repo Git (`git init`, `.gitignore`, README) | *(pointeurs : à compléter en revue finale)* |
-| Structurer un repo produit selon les conventions du projet (répertoires, `pyproject.toml`) | *(pointeurs : à compléter en revue finale)* |
-| Créer un premier commit (message Conventional Commits, `git log`) | *(pointeurs : à compléter en revue finale)* |
+| Installer et utiliser **uv** pour créer un environnement virtuel et gérer les dépendances | ✅ atelier ét. 1-3, défi 1 |
+| Initialiser un repo Git (`git init`, `.gitignore`, README) | ✅ atelier ét. 4-6, défi 1, défi 2 |
+| Structurer un repo produit selon les conventions du projet (répertoires, `pyproject.toml`) | ✅ atelier ét. 3, ét. 5-7, défi 1 |
+| Créer un premier commit (message Conventional Commits, `git log`) | ✅ atelier ét. 8-9, défi 1 |
 
 > Domaines de la matrice haute touchés : *Qualité et outillage*, *Git et collaboration*.
 
@@ -57,10 +56,10 @@ figurent ici sous la forme `*(pointeurs : à compléter en revue finale)*`.
 
 | Compétence exercée | Pointeurs |
 |---|---|
-| Déclarer des **variables** et manipuler les **types de base** (str, int, float, bool) | *(pointeurs : à compléter en revue finale)* |
-| Construire et parcourir des **listes** et des **dicts** | *(pointeurs : à compléter en revue finale)* |
-| Lire un fichier **CSV** avec le module `csv` de la bibliothèque standard | *(pointeurs : à compléter en revue finale)* |
-| Formater des chaînes avec les **f-strings** | *(pointeurs : à compléter en revue finale)* |
+| Déclarer des **variables** et manipuler les **types de base** (str, int, float, bool) | ✅ atelier ét. 2, défi 1 |
+| Construire et parcourir des **listes** et des **dicts** | ✅ atelier ét. 3-5, défi 1, défi 2 |
+| Lire un fichier **CSV** avec le module `csv` de la bibliothèque standard | ✅ atelier ét. 3, défi 1, défi 2 |
+| Formater des chaînes avec les **f-strings** | ✅ atelier ét. 2, ét. 5, défi 1 |
 
 > Domaines de la matrice haute touchés : *Syntaxe et types de base*, *Structures de données*,
 > *I/O et formats*.
@@ -69,10 +68,10 @@ figurent ici sous la forme `*(pointeurs : à compléter en revue finale)*`.
 
 | Compétence exercée | Pointeurs |
 |---|---|
-| Écrire des **boucles** (`for`, `while`) et des **conditions** (`if/elif/else`) | *(pointeurs : à compléter en revue finale)* |
-| Définir et appeler des **fonctions** (paramètres, valeur de retour, docstring) | *(pointeurs : à compléter en revue finale)* |
-| Naviguer dans des **dicts imbriqués** (réponse JSON USGS en local) | *(pointeurs : à compléter en revue finale)* |
-| Charger un fichier **JSON** avec le module `json` | *(pointeurs : à compléter en revue finale)* |
+| Écrire des **boucles** (`for`, `while`) et des **conditions** (`if/elif/else`) | ✅ atelier ét. 5-6, défi 1 |
+| Définir et appeler des **fonctions** (paramètres, valeur de retour, docstring) | ✅ atelier ét. 3-5, défi 1 |
+| Naviguer dans des **dicts imbriqués** (réponse JSON USGS en local) | ✅ atelier ét. 2-3, ét. 5, défi 1, défi 2 |
+| Charger un fichier **JSON** avec le module `json` | ✅ atelier ét. 3, défi 1 |
 
 > Domaines de la matrice haute touchés : *Syntaxe et types de base*, *Structures de données*,
 > *Fonctions et modules*, *I/O et formats*.
@@ -81,10 +80,10 @@ figurent ici sous la forme `*(pointeurs : à compléter en revue finale)*`.
 
 | Compétence exercée | Pointeurs |
 |---|---|
-| Trier des collections avec `sorted()`, clé de tri (`key=`), ordre inverse | *(pointeurs : à compléter en revue finale)* |
-| Écrire des **compréhensions de liste** (et de dict) | *(pointeurs : à compléter en revue finale)* |
-| Manipuler des **dates et heures** avec le module `datetime` (parsing, formatage, comparaison) | *(pointeurs : à compléter en revue finale)* |
-| Écrire dans un **fichier** (CSV, texte) avec gestion du contexte (`with open(...)`) | *(pointeurs : à compléter en revue finale)* |
+| Trier des collections avec `sorted()`, clé de tri (`key=`), ordre inverse | ✅ atelier ét. 5, défi 1 |
+| Écrire des **compréhensions de liste** (et de dict) | ✅ atelier ét. 4, défi 1, bonus (dict/set comprehension) |
+| Manipuler des **dates et heures** avec le module `datetime` (parsing, formatage, comparaison) | ✅ atelier ét. 2-3, ét. 6, défi 1, défi 2 |
+| Écrire dans un **fichier** (CSV, texte) avec gestion du contexte (`with open(...)`) | ✅ atelier ét. 2, ét. 7, défi 1 |
 
 > Domaines de la matrice haute touchés : *Syntaxe et types de base*, *Structures de données*,
 > *I/O et formats*.
@@ -93,10 +92,10 @@ figurent ici sous la forme `*(pointeurs : à compléter en revue finale)*`.
 
 | Compétence exercée | Pointeurs |
 |---|---|
-| Gérer les **exceptions** (`try/except/finally`, exceptions personnalisées, `raise`) | *(pointeurs : à compléter en revue finale)* |
-| Passer des **arguments en ligne de commande** (`argparse` ou `sys.argv`) | *(pointeurs : à compléter en revue finale)* |
-| Concevoir un script **idempotent** (le relancer ne duplique pas les effets) | *(pointeurs : à compléter en revue finale)* |
-| Écrire les **premiers tests** avec `pytest` (cas nominal, cas d'erreur) | *(pointeurs : à compléter en revue finale)* |
+| Gérer les **exceptions** (`try/except/finally`, exceptions personnalisées, `raise`) | ✅ atelier ét. 3-4, défi 1 |
+| Passer des **arguments en ligne de commande** (`argparse` ou `sys.argv`) | ✅ atelier ét. 2, défi 1 |
+| Concevoir un script **idempotent** (le relancer ne duplique pas les effets) | ✅ atelier ét. 5, ét. 7, défi 1 |
+| Écrire les **premiers tests** avec `pytest` (cas nominal, cas d'erreur) | ✅ atelier ét. 6, défi 1, défi 2 |
 
 > Domaines de la matrice haute touchés : *Fonctions et modules*, *Erreurs et robustesse*,
 > *Tests*.
@@ -105,11 +104,11 @@ figurent ici sous la forme `*(pointeurs : à compléter en revue finale)*`.
 
 | Compétence exercée | Pointeurs |
 |---|---|
-| Découper un fichier monolithique en **modules** Python et gérer les **imports** | *(pointeurs : à compléter en revue finale)* |
-| Organiser un **package** (`__init__.py`, structure de répertoires) | *(pointeurs : à compléter en revue finale)* |
-| Créer une **branche Git** de feature et ouvrir une PR (GitHub Flow) | *(pointeurs : à compléter en revue finale)* |
-| Rédiger des **commits Conventional Commits** (`feat:`, `fix:`, `chore:`, etc.) | *(pointeurs : à compléter en revue finale)* |
-| Recevoir une première **revue de code** via `/revue` (Marco) | *(pointeurs : à compléter en revue finale)* |
+| Découper un fichier monolithique en **modules** Python et gérer les **imports** | ✅ atelier ét. 2-6, défi 1, défi 2 |
+| Organiser un **package** (`__init__.py`, structure de répertoires) | ✅ atelier ét. 2, ét. 5, défi 1 |
+| Créer une **branche Git** de feature et ouvrir une PR (GitHub Flow) | ✅ atelier ét. 1, ét. 9, défi 1 |
+| Rédiger des **commits Conventional Commits** (`feat:`, `fix:`, `chore:`, etc.) | ✅ atelier ét. 9, défi 1, défi 3 |
+| Recevoir une première **revue de code** via `/revue` (Marco) | ✅ atelier ét. 9 (`/revue`), défi 1 |
 
 > Domaines de la matrice haute touchés : *Fonctions et modules*, *Packaging et distribution*,
 > *Git et collaboration*, *Qualité et outillage*.

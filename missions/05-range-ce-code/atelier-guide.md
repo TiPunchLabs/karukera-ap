@@ -33,7 +33,7 @@ module qui en a besoin devra recopier       ├─ quake     ← config (bbox)
 6. Dédupliquer aussi `quake_report.py` (bbox) et `show_contacts.py` (chemin data)
 7. Corriger les tests — dette de la mission 04 remboursée
 8. Installer ruff, voir le linter au travail, formater le projet
-9. Merger la branche — le tag de fin est posé dans `validation.md`
+9. Demander la revue de Marco (`/revue`), puis merger la branche — le tag de fin est posé dans `validation.md`
 
 ------
 
@@ -756,7 +756,20 @@ git commit -m "refactor: extract shared package (dates, config, io_utils)"
  10 files changed, ...
 ```
 
-Reviens sur `main` et merge :
+Avant de merger, fais relire ton travail. C'est ta **première revue de code** : la
+branche est prête, les tests passent, c'est le moment de demander l'avis de Marco.
+
+```text
+/revue
+```
+
+> 💡 **Concept — la revue avant le merge :** dans un vrai dépôt, on ne merge pas son
+> propre travail sans qu'un pair l'ait regardé. Marco lit ton diff par rapport au tag
+> `mission-04-done`, classe ses retours (🔴 bloquant · 🟡 à améliorer · 🟢 bien vu) et te
+> dit si c'est mergeable. Lis sa critique sans la prendre pour toi : distingue le
+> fondamental de l'accessoire, corrige ce qui est bloquant, puis reviens ici.
+
+Une fois la revue passée, reviens sur `main` et merge :
 
 ```bash
 git switch main
