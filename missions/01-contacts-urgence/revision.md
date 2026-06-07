@@ -96,6 +96,28 @@ vérifier qu'une liste est vide (préférable à `if len(ma_liste) == 0`).
 
 ------
 
+### Supprimer les doublons d'une liste
+
+**COMMENT supprimer les doublons d'une liste ?**
+
+Sans recourir aux ensembles (`set`), on maintient deux listes : une pour mémoriser les
+clés déjà vues, une pour accumuler les lignes uniques.
+
+```python
+seen = []
+unique_rows = []
+for row in rows:
+    key = (row["name"], row["phone"])
+    if key not in seen:
+        seen.append(key)
+        unique_rows.append(row)
+```
+
+> 💡 `key not in seen` est un **test d'appartenance** : Python vérifie si `key` figure
+> déjà dans la liste `seen`. `.append()` ajoute un élément à la fin d'une liste.
+
+------
+
 ### Afficher proprement
 
 **COMMENT afficher une valeur dans une chaîne de texte ?**
@@ -179,6 +201,19 @@ lève une `IndexError`.
 | `.startswith(s)` | Teste si la chaîne commence par `s` | `"0590384122".startswith("0590")` → `True` |
 | `.split(sep)` | Découpe la chaîne selon le séparateur | `"a,b,c".split(",")` → `["a", "b", "c"]` |
 | `.replace(a, b)` | Remplace toutes les occurrences de `a` par `b` | `"0590 38 41".replace(" ", "")` → `"059038 41"` |
+
+### Méthodes `list` courantes
+
+| Méthode | Effet | Exemple |
+|---|---|---|
+| `.append(x)` | Ajoute `x` à la fin de la liste | `lst = [1, 2]; lst.append(3)` → `lst` vaut `[1, 2, 3]` |
+
+### Opérateurs d'appartenance
+
+| Opérateur | Effet | Exemple |
+|---|---|---|
+| `x in lst` | `True` si `x` est présent dans `lst` | `"a" in ["a", "b"]` → `True` |
+| `x not in lst` | `True` si `x` est **absent** de `lst` | `"z" not in ["a", "b"]` → `True` |
 
 ### `csv.DictReader` — usage essentiel
 

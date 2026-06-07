@@ -63,4 +63,7 @@ Le « sabotage » de cette mission est déjà dans les données : le fichier CSV
 contient des lignes en double, des formats de téléphone hétérogènes et un champ vide.
 Ce sont les bugs que le défi 2 te demande de corriger.
 
+Pas de bloc de sabotage pour cette mission : les défauts sont déjà dans l'export réel
+d'Élodie (doublons, formats hétérogènes, champ vide) — c'est le sabotage du monde réel.
+
 **Ne modifie pas le fichier CSV avant de commencer l'atelier.**
