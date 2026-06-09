@@ -5,10 +5,12 @@ repos:
     rev: v5.0.0
     hooks:
       - id: end-of-file-fixer
-      - id: trailing-whitespace
       - id: check-merge-conflict
       - id: mixed-line-ending
         args: [--fix=lf]
+      # NB: `trailing-whitespace` is intentionally omitted — mission guides embed
+      # literal terminal output (aligned columns, ASCII boxes) where trailing
+      # spaces are significant. markdownlint MD009 is disabled for the same reason.
 
   - repo: https://github.com/igorshubovych/markdownlint-cli
     rev: v0.43.0
