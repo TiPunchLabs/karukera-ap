@@ -28,9 +28,9 @@ en un dictionnaire Python dont les clés sont les noms de colonnes de l'en-tête
 # Après lecture avec csv.DictReader :
 contacts = [
     {"name": "Sylvie Larose", "organization": "EDF Guadeloupe SEI",
-     "role": "Astreinte réseau", "phone": "0590 38 41 20", "commune": "Pointe-à-Pitre"},
+     "role": "Astreinte réseau", "phone": "0590 00 00 01", "commune": "Pointe-à-Pitre"},
     {"name": "Martine Céleste", "organization": "SMGEAG",
-     "role": "Astreinte eau potable", "phone": "0590471832", "commune": "Basse-Terre"},
+     "role": "Astreinte eau potable", "phone": "0590000003", "commune": "Basse-Terre"},
     # ...
 ]
 ```
@@ -198,9 +198,9 @@ lève une `IndexError`.
 | `.lower()` | Met tout en minuscules | `"BASSE-TERRE".lower()` → `"basse-terre"` |
 | `.casefold()` | Met en minuscules (plus complet pour l'Unicode) | `"ß".casefold()` → `"ss"` |
 | `.upper()` | Met tout en majuscules | `"basse-terre".upper()` → `"BASSE-TERRE"` |
-| `.startswith(s)` | Teste si la chaîne commence par `s` | `"0590384122".startswith("0590")` → `True` |
+| `.startswith(s)` | Teste si la chaîne commence par `s` | `"0590000021".startswith("0590")` → `True` |
 | `.split(sep)` | Découpe la chaîne selon le séparateur | `"a,b,c".split(",")` → `["a", "b", "c"]` |
-| `.replace(a, b)` | Remplace toutes les occurrences de `a` par `b` | `"0590 38 41".replace(" ", "")` → `"059038 41"` |
+| `.replace(a, b)` | Remplace toutes les occurrences de `a` par `b` | `"0590 00 00".replace(" ", "")` → `"05900000"` |
 
 ### Méthodes `list` courantes
 

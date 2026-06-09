@@ -15,7 +15,7 @@
   │ ...             │ Dict    │   { "name": "...",    │ filtre│                    │
   │ ...25 lignes... │ Reader  │     "phone": "...",   │ par  │ Nadège Cornély      │
   └─────────────────┘         │     "commune": "..." }│ commune│ Mairie Sainte-Anne │
-                              │   ...                 │      │ 0590 88 25 40       │
+                              │   ...                 │      │ 0590 00 00 09       │
                               │ ]                     │      └─────────────────────┘
                               └──────────────────────┘
 
@@ -64,10 +64,10 @@ head -5 data/contacts.csv
 
 ```
 name,organization,role,phone,commune
-Sylvie Larose,EDF Guadeloupe SEI,Astreinte réseau,0590 38 41 20,Pointe-à-Pitre
-Jean-Claude Montout,EDF Guadeloupe SEI,Responsable incidents,+590 590 38 41 21,Pointe-à-Pitre
-Martine Céleste,SMGEAG,Astreinte eau potable,0590471832,Basse-Terre
-Franck Darboux,SMGEAG,Ingénieur réseau,0590 47 18 33,Basse-Terre
+Sylvie Larose,EDF Guadeloupe SEI,Astreinte réseau,0590 00 00 01,Pointe-à-Pitre
+Jean-Claude Montout,EDF Guadeloupe SEI,Responsable incidents,+590 590 00 00 02,Pointe-à-Pitre
+Martine Céleste,SMGEAG,Astreinte eau potable,0590000003,Basse-Terre
+Franck Darboux,SMGEAG,Ingénieur réseau,0590 00 00 04,Basse-Terre
 ```
 
 > ✅ **Checkpoint :** `data/contacts.csv` existe et la première ligne affiche bien l'en-tête
@@ -181,7 +181,7 @@ uv run python scripts/show_contacts.py
 > - Une **liste** (`list`) est une séquence ordonnée d'éléments : `[elem1, elem2, ...]`.
 >   Ici, chaque élément est un dictionnaire.
 > - Un **dictionnaire** (`dict`) est une collection de paires clé-valeur :
->   `{"name": "Sylvie Larose", "phone": "0590 38 41 20", ...}`.
+>   `{"name": "Sylvie Larose", "phone": "0590 00 00 01", ...}`.
 >   On accède à une valeur par sa clé : `contact["name"]`.
 > - `csv.DictReader` lit le fichier CSV ligne par ligne et produit automatiquement un
 >   dictionnaire par ligne, en utilisant la première ligne (l'en-tête) comme clés.
@@ -257,19 +257,19 @@ Contacts for Sainte-Anne (4 found):
 
   Nadège Cornély
   Mairie de Sainte-Anne — Secrétaire générale
-  0590 88 25 40
+  0590 00 00 09
 
   Louis-Pierre Jabrun
   Mairie de Sainte-Anne — —
-  0590 88 25 41
+  0590 00 00 10
 
   Nadia Charlery
   EDF Guadeloupe SEI — Chargée communication crise
-  0590384122
+  0590000021
 
   Arnaud Lordinot
   Mairie de Sainte-Anne — Responsable technique
-  0590 88 25 42
+  0590 00 00 22
 
 ```
 
@@ -358,10 +358,10 @@ Contacts for Sainte-Anne (4 found):
 
   Name                         Organization                   Phone               
   ---------------------------- ------------------------------ --------------------
-  Nadège Cornély               Mairie de Sainte-Anne          0590 88 25 40       
-  Louis-Pierre Jabrun          Mairie de Sainte-Anne          0590 88 25 41       
-  Nadia Charlery               EDF Guadeloupe SEI             0590384122          
-  Arnaud Lordinot              Mairie de Sainte-Anne          0590 88 25 42       
+  Nadège Cornély               Mairie de Sainte-Anne          0590 00 00 09       
+  Louis-Pierre Jabrun          Mairie de Sainte-Anne          0590 00 00 10       
+  Nadia Charlery               EDF Guadeloupe SEI             0590000021          
+  Arnaud Lordinot              Mairie de Sainte-Anne          0590 00 00 22       
 ```
 
 > ✅ **Checkpoint :** L'affichage est tabulaire. Les colonnes sont alignées.
@@ -449,10 +449,10 @@ Contacts for Sainte-Anne (4 found):
 
   Name                         Organization                   Phone               
   ---------------------------- ------------------------------ --------------------
-  Nadège Cornély               Mairie de Sainte-Anne          0590 88 25 40       
-  Louis-Pierre Jabrun          Mairie de Sainte-Anne          0590 88 25 41       
-  Nadia Charlery               EDF Guadeloupe SEI             0590384122          
-  Arnaud Lordinot              Mairie de Sainte-Anne          0590 88 25 42       
+  Nadège Cornély               Mairie de Sainte-Anne          0590 00 00 09       
+  Louis-Pierre Jabrun          Mairie de Sainte-Anne          0590 00 00 10       
+  Nadia Charlery               EDF Guadeloupe SEI             0590000021          
+  Arnaud Lordinot              Mairie de Sainte-Anne          0590 00 00 22       
 ```
 
 ```bash

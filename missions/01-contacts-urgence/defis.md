@@ -89,15 +89,15 @@ Tous les numéros doivent être affichés au format `+590XXXXXXXXX` (sans espace
 indicatif international `+590`, suivi des 9 chiffres locaux sans le `0` initial).
 
 Format cible : `+590` (indicatif pays) suivi des 9 chiffres locaux — attention, les
-numéros fixes de Guadeloupe commencent eux-mêmes par 590 : `0590 38 41 20` devient
-`+590590384120` (indicatif pays +590, puis le numéro local `590384120` sans son 0
+numéros fixes de Guadeloupe commencent eux-mêmes par 590 : `0590 00 00 01` devient
+`+590590000001` (indicatif pays +590, puis le numéro local `590000001` sans son 0
 initial). Le `590` apparaît donc deux fois : c'est normal.
 
 Tableau des formats rencontrés dans le CSV :
 
 | Format CSV | Signification | Résultat attendu |
 |---|---|---|
-| `0590 38 41 20` | 0 initial à supprimer, espaces à retirer | `+590590384120` |
+| `0590 00 00 01` | 0 initial à supprimer, espaces à retirer | `+590590000001` |
 | `+590 590 XX XX XX` | indicatif pays déjà présent ; le `590` suivant est le préfixe local à **garder** | `+590590XXXXXX` |
 | `0590XXXXXX` | compact, même règle : supprimer le 0 initial | `+590590XXXXXX` |
 
